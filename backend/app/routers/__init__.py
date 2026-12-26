@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.routers import auth, organizations, users, leads, crm, tasks, appointments, campaigns, workflows, analytics, outcomes, audit, integrations, billing, paypal, razorpay, website, agents, admin, health, whatsapp, google, bonuses, owner_ai
+from app.routers import auth, organizations, users, leads, crm, tasks, appointments, campaigns, workflows, analytics, outcomes, audit, integrations, billing, paypal, razorpay, website, agents, admin, health, whatsapp, google, bonuses, owner_ai, voice_tts
 
 api_router = APIRouter()
 
@@ -27,3 +27,4 @@ api_router.include_router(whatsapp.router, prefix="/whatsapp", tags=["WhatsApp"]
 api_router.include_router(google.router, prefix="/google", tags=["Google"])
 api_router.include_router(bonuses.router, prefix="/bonuses", tags=["Bonuses"])
 api_router.include_router(owner_ai.router, tags=["OwnerAI"])
+api_router.include_router(voice_tts.router, prefix="/voice", tags=["VoiceTTS"])

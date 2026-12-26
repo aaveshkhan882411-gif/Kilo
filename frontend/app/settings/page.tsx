@@ -13,6 +13,14 @@ import {
   UserProfile,
 } from "@/lib/api"
 import { LANGUAGES, LanguageCode, useI18n } from "@/lib/i18n"
+import {
+  DEFAULT_STUDIO_VOICES,
+  DEFAULT_VOICE_BY_LANG,
+  loadStudioVoicePrefs,
+  playStudioVoice,
+  saveStudioVoicePrefs,
+  stopStudioVoice,
+} from "@/lib/studioVoice"
 
 const NICHES = [
   "Real Estate",
@@ -41,6 +49,9 @@ export default function SettingsPage() {
   const [voiceSid, setVoiceSid] = useState("")
   const [voiceToken, setVoiceToken] = useState("")
   const [voiceMasked, setVoiceMasked] = useState("")
+  const [studioVoiceId, setStudioVoiceId] = useState<string>("en-US-AriaNeural")
+  const [studioRate, setStudioRate] = useState<number>(2)
+  const [testingVoice, setTestingVoice] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -58,6 +69,9 @@ export default function SettingsPage() {
         setSecurity(sec)
         const savedNiche = window.localStorage.getItem("growthai_niche")
         if (savedNiche) setNiche(savedNiche)
+        const vPrefs = loadStudioVoicePrefs()
+        if (vPrefs.voiceId) setStudioVoiceId(vPrefs.voiceId)
+        if (typeof vPrefs.ratePercent === "number") setStudioRate(vPrefs.ratePercent)
         const [h, g, v] = await Promise.all([
           dashboardApi.healthDetailed().catch(() => null),
           dashboardApi.googleStatus().catch(() => ({ connected: false, email: null })),
@@ -200,6 +214,41 @@ export default function SettingsPage() {
       setMessage("Reset to Unlimited Free Browser Voice.")
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not reset voice settings")
+    }
+  }
+
+  function handleStudioVoiceSave(nextVoiceId: string, nextRate: number) {
+    setStudioVoiceId(nextVoiceId)
+    setStudioRate(nextRate)
+    saveStudioVoicePrefs({ voiceId: nextVoiceId, ratePercent: nextRate, pitchHz: 0 })
+  }
+
+  async function handleTestStudioVoice() {
+    if (testingVoice) {
+      stopStudioVoice()
+      setTestingVoice(false)
+      return
+    }
+    const chosen = DEFAULT_STUDIO_VOICES.find((v) => v.id === studioVoiceId)
+    const voiceLang = chosen?.lang || "en"
+    const sample =
+      voiceLang === "hi"
+        ? "नमस्ते! मैं GrowthAI की नई स्टूडियो न्यूरल आवाज़ हूँ — बिल्कुल इंसान जैसी, तेज़ और फ्री।"
+        : voiceLang === "ar"
+        ? "مرحباً! أنا صوت GrowthAI الاحترافي، جاهز للعمل على مدار الساعة."
+        : "Hello! This is your GrowthAI Microsoft Neural Studio Voice — unlimited, natural, and completely free."
+    setTestingVoice(true)
+    const mode = await playStudioVoice({
+      text: sample,
+      lang: voiceLang,
+      voice: studioVoiceId,
+      ratePercent: studioRate,
+      onEnd: () => setTestingVoice(false),
+    })
+    if (mode === "studio") {
+      setMessage(`Playing studio neural voice: ${chosen?.label || studioVoiceId}`)
+    } else if (mode === "fallback") {
+      setMessage("Playing browser fallback voice (deploy latest backend for Edge Neural Studio MP3).")
     }
   }
 
@@ -412,6 +461,65 @@ export default function SettingsPage() {
           </div>
 
           <form onSubmit={handleSaveVoice} className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="md:col-span-2 rounded-xl bg-purple-500/10 border border-purple-400/30 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-bold text-white">Studio Neural Voice (Edge TTS — $0 Unlimited)</h3>
+                  <p className="text-[11px] text-purple-200/80">
+                    Microsoft Neural Studio Voices across all 10 languages (English, Hindi, Arabic, French, Russian &amp; more) with zero API key required.
+                  </p>
+                </div>
+                <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-green-500/20 text-green-300 border border-green-500/30">
+                  $0 Studio Quality
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                <div className="md:col-span-2">
+                  <label className="block text-xs text-gray-300 mb-1">Choose Neural Voice</label>
+                  <select
+                    value={studioVoiceId}
+                    onChange={(e) => handleStudioVoiceSave(e.target.value, studioRate)}
+                    className="w-full rounded-lg bg-[#140B29] border border-white/15 px-3 py-2 text-sm text-white"
+                  >
+                    {DEFAULT_STUDIO_VOICES.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        [{v.lang.toUpperCase()}] {v.label} — {v.style}
+                        {DEFAULT_VOICE_BY_LANG[v.lang] === v.id ? " (Default)" : ""}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs text-gray-300 mb-1">
+                    Speed ({studioRate >= 0 ? `+${studioRate}%` : `${studioRate}%`})
+                  </label>
+                  <input
+                    type="range"
+                    min={-20}
+                    max={25}
+                    step={2}
+                    value={studioRate}
+                    onChange={(e) => handleStudioVoiceSave(studioVoiceId, Number(e.target.value))}
+                    className="w-full accent-purple-500"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleTestStudioVoice}
+                  className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 transition"
+                >
+                  {testingVoice ? "Stop Preview" : "Test Studio Voice"}
+                </button>
+                <span className="text-[11px] text-gray-400">
+                  Saved automatically to this device for Hero Intro, Voice AI &amp; Floating Agent.
+                </span>
+              </div>
+            </div>
+
             <div>
               <label className="block text-xs text-gray-400 mb-1">Voice Provider</label>
               <select

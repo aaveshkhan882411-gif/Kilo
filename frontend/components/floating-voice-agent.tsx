@@ -2,9 +2,10 @@
 
 import { FormEvent, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import { MessageSquare, Mic, MicOff, Send, X } from "lucide-react"
+import { MessageSquare, Mic, MicOff, Send, Volume2, VolumeX, X } from "lucide-react"
 import { getApiBase } from "@/lib/api"
 import { smartLocalIntent } from "@/components/voice-command-agent"
+import { detectVoiceLang, playStudioVoice, stopStudioVoice } from "@/lib/studioVoice"
 
 interface ChatLine {
   role: "user" | "ai"
@@ -30,25 +31,25 @@ export function FloatingVoiceAgent() {
   const [input, setInput] = useState("")
   const [busy, setBusy] = useState(false)
   const [listening, setListening] = useState(false)
+  const [speakReplies, setSpeakReplies] = useState(true)
+  const [speaking, setSpeaking] = useState(false)
   const [messages, setMessages] = useState<ChatLine[]>([
     {
       role: "ai",
-      text: "Hi! I am your GrowthAI Voice & Chat Agent. Ask me to open Owner Login, Pricing, Dashboard, Gmail Settings, or scan a website.",
+      text: "Hi! I am your GrowthAI Studio Voice Agent. Ask me to open Owner Login, Pricing, Dashboard, Gmail Settings, or scan a website.",
     },
   ])
   const recRef = useRef<SpeechRecLike | null>(null)
 
   function speak(text: string) {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return
-    try {
-      window.speechSynthesis.cancel()
-      const u = new SpeechSynthesisUtterance(text)
-      u.lang = "en-US"
-      u.rate = 1.05
-      window.speechSynthesis.speak(u)
-    } catch {
-      // ignore speech errors
-    }
+    if (!speakReplies || typeof window === "undefined") return
+    const detected = detectVoiceLang(text, "en")
+    void playStudioVoice({
+      text,
+      lang: detected,
+      onStart: () => setSpeaking(true),
+      onEnd: () => setSpeaking(false),
+    })
   }
 
   async function send(raw: string) {
@@ -135,16 +136,40 @@ export function FloatingVoiceAgent() {
           <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-[#5B21B6] to-[#9333EA]">
             <div className="flex items-center gap-2">
               <Mic className="w-4 h-4 text-white" />
-              <span className="text-sm font-bold">GrowthAI Voice Agent</span>
+              <span className="text-sm font-bold">
+                {speaking ? "Speaking (Neural Voice)" : "GrowthAI Voice Agent"}
+              </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close voice agent"
-              className="p-1 rounded-full hover:bg-white/20"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !speakReplies
+                  setSpeakReplies(next)
+                  if (!next) {
+                    stopStudioVoice()
+                    setSpeaking(false)
+                  }
+                }}
+                aria-label="Toggle studio voice replies"
+                title={speakReplies ? "Studio Voice On" : "Studio Voice Muted"}
+                className="p-1 rounded-full hover:bg-white/20"
+              >
+                {speakReplies ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  stopStudioVoice()
+                  setSpeaking(false)
+                  setOpen(false)
+                }}
+                aria-label="Close voice agent"
+                className="p-1 rounded-full hover:bg-white/20"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           <div className="p-3.5 space-y-2.5 max-h-64 overflow-y-auto text-xs">

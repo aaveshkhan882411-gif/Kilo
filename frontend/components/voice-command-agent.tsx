@@ -4,6 +4,7 @@ import { FormEvent, useRef, useState } from "react"
 import Link from "next/link"
 import { Mic, MicOff, Send, Volume2, VolumeX } from "lucide-react"
 import { getApiBase } from "@/lib/api"
+import { detectVoiceLang, playStudioVoice, stopStudioVoice } from "@/lib/studioVoice"
 
 interface MessageItem {
   role: "user" | "ai"
@@ -84,20 +85,19 @@ export function VoiceCommandAgent() {
   const [busy, setBusy] = useState(false)
   const [listening, setListening] = useState(false)
   const [speakReplies, setSpeakReplies] = useState(true)
+  const [speaking, setSpeaking] = useState(false)
   const [lastReply, setLastReply] = useState<MessageItem | null>(null)
   const recRef = useRef<SpeechRecognitionInstance | null>(null)
 
   function speak(text: string) {
-    if (!speakReplies || typeof window === "undefined" || !("speechSynthesis" in window)) return
-    try {
-      window.speechSynthesis.cancel()
-      const utter = new SpeechSynthesisUtterance(text)
-      utter.lang = "en-US"
-      utter.rate = 1.04
-      window.speechSynthesis.speak(utter)
-    } catch {
-      // ignore speech errors
-    }
+    if (!speakReplies || typeof window === "undefined") return
+    const detected = detectVoiceLang(text, "en")
+    void playStudioVoice({
+      text,
+      lang: detected,
+      onStart: () => setSpeaking(true),
+      onEnd: () => setSpeaking(false),
+    })
   }
 
   async function sendCommand(text: string) {
@@ -202,9 +202,19 @@ export function VoiceCommandAgent() {
 
         <button
           type="button"
-          onClick={() => setSpeakReplies((v) => !v)}
-          aria-label="Toggle voice replies"
-          className="p-2 rounded-xl text-[#6B7280] hover:text-[#6D28D9] shrink-0"
+          onClick={() => {
+            const next = !speakReplies
+            setSpeakReplies(next)
+            if (!next) {
+              stopStudioVoice()
+              setSpeaking(false)
+            }
+          }}
+          aria-label="Toggle studio voice replies"
+          title={speaking ? "Speaking (Studio Neural Voice)" : speakReplies ? "Studio Voice On" : "Studio Voice Off"}
+          className={`p-2 rounded-xl shrink-0 transition ${
+            speaking ? "text-[#6D28D9] bg-[#F3E8FF]" : "text-[#6B7280] hover:text-[#6D28D9]"
+          }`}
         >
           {speakReplies ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
         </button>
