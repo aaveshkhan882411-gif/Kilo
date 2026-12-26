@@ -72,7 +72,8 @@ export default function AnalyzePage() {
         {result && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="rounded-2xl border border-purple-400/35 bg-gradient-to-br from-[#231047]/95 via-[#170A32]/90 to-[#110824]/95 p-6 space-y-2 shadow-[0_18px_45px_rgba(109,40,217,0.22)]">
+              <div className="cine-laser-violet !rounded-[18px]">
+              <div className="h-full rounded-[16px] bg-gradient-to-br from-[#231047] via-[#170A32] to-[#110824] p-6 space-y-2">
                 <h2 className="text-lg font-semibold mb-2 text-fuchsia-200 inline-flex items-center gap-2">
                   <Globe className="w-4 h-4 text-purple-300" />
                   Overview
@@ -104,8 +105,10 @@ export default function AnalyzePage() {
                   </div>
                 )}
               </div>
+              </div>
 
-              <div className="rounded-2xl border border-indigo-400/35 bg-gradient-to-br from-[#161542]/95 via-[#131036]/90 to-[#0E0926]/95 p-6 shadow-[0_18px_45px_rgba(79,70,229,0.2)]">
+              <div className="cine-laser-violet !rounded-[18px]">
+              <div className="h-full rounded-[16px] bg-gradient-to-br from-[#161542] via-[#131036] to-[#0E0926] p-6">
                 <h2 className="text-lg font-semibold mb-3 text-indigo-200">Contact Methods</h2>
                 {result.contact_methods.length === 0 ? (
                   <p className="text-sm text-indigo-200/70">No direct email, phone, or WhatsApp links detected.</p>
@@ -130,8 +133,10 @@ export default function AnalyzePage() {
                   </ul>
                 )}
               </div>
+              </div>
 
-              <div className="rounded-2xl border border-rose-400/35 bg-gradient-to-br from-[#3B102C]/90 via-[#250B25]/90 to-[#14071F]/95 p-6 shadow-[0_18px_45px_rgba(244,63,94,0.16)]">
+              <div className="cine-laser-rose">
+              <div className="h-full rounded-[16px] bg-gradient-to-br from-[#3B102C] via-[#250B25] to-[#14071F] p-6">
                 <h2 className="text-lg font-semibold mb-3 text-rose-300">Bottlenecks</h2>
                 {result.bottlenecks.length === 0 ? (
                   <p className="text-sm text-rose-100/75">No major bottlenecks detected.</p>
@@ -143,8 +148,10 @@ export default function AnalyzePage() {
                   </ul>
                 )}
               </div>
+              </div>
 
-              <div className="rounded-2xl border border-emerald-400/35 bg-gradient-to-br from-[#0B2E2E]/90 via-[#0E1E2E]/90 to-[#120A26]/95 p-6 shadow-[0_18px_45px_rgba(16,185,129,0.16)]">
+              <div className="cine-laser-emerald">
+              <div className="h-full rounded-[16px] bg-gradient-to-br from-[#0B2E2E] via-[#0E1E2E] to-[#120A26] p-6">
                 <h2 className="text-lg font-semibold mb-3 text-emerald-300">AI Opportunities</h2>
                 {result.opportunities.length === 0 ? (
                   <p className="text-sm text-emerald-100/75">All baseline signals look healthy.</p>
@@ -155,6 +162,7 @@ export default function AnalyzePage() {
                     ))}
                   </ul>
                 )}
+              </div>
               </div>
             </div>
 

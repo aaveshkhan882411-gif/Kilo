@@ -186,7 +186,12 @@ export function Pricing() {
             return (
               <div
                 key={plan.id}
-                className={`rounded-3xl p-6 flex flex-col border transition duration-200 hover:-translate-y-1.5 ${cardTheme}`}
+                className={`transition duration-200 hover:-translate-y-2 ${
+                  isDark ? "cine-laser-gold" : "cine-laser-violet"
+                }`}
+              >
+              <div
+                className={`h-full rounded-[24px] p-6 flex flex-col ${cardTheme}`}
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <h3 className="text-lg font-extrabold tracking-tight">{plan.name}</h3>
@@ -271,6 +276,7 @@ export function Pricing() {
                 >
                   Try {plan.name} ({plan.agents} Agents)
                 </Link>
+              </div>
               </div>
             )
           })}

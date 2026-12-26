@@ -110,7 +110,15 @@ function GlobalSalesGlobeWheel() {
     <div className="relative mx-auto mb-16 flex h-[370px] w-[370px] sm:h-[520px] sm:w-[520px] items-center justify-center">
       {/* Deep royal violet + warm gold lightning ambient halo */}
       <div
-        className="aurora-orb-a absolute inset-12 rounded-full bg-gradient-to-tr from-[#6D28D9]/45 via-[#A855F7]/30 to-[#FACC15]/35 blur-3xl"
+        className="aurora-orb-a absolute inset-10 rounded-full bg-gradient-to-tr from-[#6D28D9]/55 via-[#A855F7]/35 to-[#FACC15]/45 blur-3xl"
+        aria-hidden="true"
+      />
+
+      {/* Dual Expanding Golden Sonar Shockwaves radiating from the World Globe */}
+      <div className="globe-sonar-wave h-44 w-44 sm:h-56 sm:w-56" aria-hidden="true" />
+      <div
+        className="globe-sonar-wave h-44 w-44 sm:h-56 sm:w-56"
+        style={{ animationDelay: "1.5s" }}
         aria-hidden="true"
       />
 
@@ -130,13 +138,13 @@ function GlobalSalesGlobeWheel() {
         {LIGHTNING_ARCS.map((arc, idx) => (
           <g key={idx}>
             {/* Subtle base rail */}
-            <path d={arc.d} fill="none" stroke="rgba(250, 204, 21, 0.22)" strokeWidth="1.4" strokeDasharray="4 6" />
-            {/* Fast glowing yellow lightning pulse capturing worldwide sales */}
+            <path d={arc.d} fill="none" stroke="rgba(250, 204, 21, 0.34)" strokeWidth="1.8" strokeDasharray="5 6" />
+            {/* Fast glowing heavy yellow lightning pulse capturing worldwide sales */}
             <path
               d={arc.d}
               fill="none"
               stroke="url(#goldBoltGrad)"
-              strokeWidth="2.8"
+              strokeWidth="4.2"
               strokeLinecap="round"
               className="sales-lightning-arc"
               style={{ animationDelay: arc.delay }}
@@ -336,7 +344,7 @@ export function AgentsGrid() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.24, delay: Math.min(idx * 0.015, 0.14) }}
-                className="card-modern rounded-2xl p-4 flex flex-col gap-3"
+                className="cine-card-agent rounded-2xl p-4 flex flex-col gap-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <span

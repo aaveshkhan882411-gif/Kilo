@@ -402,11 +402,9 @@ export function SleekoStage() {
           </div>
         </div>
 
-        {/* Main Rounded Showcase Stage */}
-        <motion.div
-          style={{ scale: stageScale, y: stageY }}
-          className="sleeko-stage overflow-hidden relative min-h-[490px] sm:min-h-[540px] flex flex-col bg-white"
-        >
+        {/* Main Rounded Showcase Stage wrapped in heavy cinematic rotating laser outline */}
+        <motion.div style={{ scale: stageScale, y: stageY }} className="cine-laser-stage">
+          <div className="sleeko-stage overflow-hidden relative min-h-[490px] sm:min-h-[540px] flex flex-col bg-white rounded-[27px]">
           <AnimatePresence mode="wait">
             {activeTab === "intro" && (
               <motion.div
@@ -647,6 +645,7 @@ export function SleekoStage() {
                 </p>
               </motion.div>
             </AnimatePresence>
+          </div>
           </div>
         </motion.div>
 

@@ -9,8 +9,12 @@ export const metadata: Metadata = {
   description: "AI That Works. Systems That Evolve.",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon-192.png",
+    icon: [
+      { url: "/icon.svg?v=6", type: "image/svg+xml" },
+      { url: "/icon-192.png?v=6", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/icon.svg?v=6",
+    apple: "/icon-192.png?v=6",
   },
 }
 
