@@ -21,6 +21,7 @@ import {
 import { FreeBonusTools } from "@/components/free-bonus-tools"
 import { GrowthLogo } from "@/components/growth-logo"
 import { OwnerCommandCenter } from "@/components/owner-command-center"
+import { SalesThreadGlobe } from "@/components/sales-thread-globe"
 
 export default function DashboardPage() {
   const router = useRouter()
@@ -205,6 +206,35 @@ export default function DashboardPage() {
               <div className="text-3xl font-bold">{card.value}</div>
             </div>
           ))}
+        </section>
+
+        <section className="glass rounded-2xl p-6 border border-rose-400/25 overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 className="text-xl font-bold">
+                {user?.role === "owner" || user?.role === "superadmin"
+                  ? "Live Global Sales Threads (Owner Platform View)"
+                  : "Your Live Global Sales & AI Thread Map"}
+              </h2>
+              <p className="text-xs text-purple-200/75 mt-0.5">
+                Starts clean with standby wiring and automatically plugs in new red sales threads as GrowthAI captures leads &amp; closes deals for your business.
+              </p>
+            </div>
+            {(user?.role === "owner" || user?.role === "superadmin") && (
+              <span className="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                $0 Free Forever · Owner
+              </span>
+            )}
+          </div>
+          <SalesThreadGlobe
+            mode="live"
+            compact
+            totalLeads={stats?.total_leads ?? 0}
+            totalDeals={stats?.total_deals ?? 0}
+            totalRevenue={stats?.total_revenue ?? 0}
+            activeWorkflows={stats?.active_workflows ?? 0}
+            isOwner={user?.role === "owner" || user?.role === "superadmin"}
+          />
         </section>
 
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
