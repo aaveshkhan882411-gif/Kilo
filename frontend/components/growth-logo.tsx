@@ -2,6 +2,11 @@
 
 import { useId } from "react"
 
+/**
+ * Unique minimalist GrowthAI agency mark:
+ * Twin interlocking swept-wing crescents framing a sharp rising diamond void —
+ * zero generic letters, zero lightning clichés, zero stars. Clean at 16px–512px.
+ */
 export function GrowthLogo({
   size = 28,
   showText = true,
@@ -11,12 +16,11 @@ export function GrowthLogo({
   showText?: boolean
   darkText?: boolean
 }) {
-  const reactId = useId().replace(/:/g, "")
-  const bgId = `gai-bg-${reactId}`
-  const rimId = `gai-rim-${reactId}`
-  const arcId = `gai-arc-${reactId}`
-  const boltId = `gai-bolt-${reactId}`
-  const glowId = `gai-glow-${reactId}`
+  const rid = useId().replace(/:/g, "")
+  const bgId = `gai-bg-${rid}`
+  const leftId = `gai-l-${rid}`
+  const rightId = `gai-r-${rid}`
+  const coreId = `gai-c-${rid}`
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
@@ -30,88 +34,69 @@ export function GrowthLogo({
         className="shrink-0"
       >
         <defs>
-          <linearGradient id={bgId} x1="2" y1="0" x2="62" y2="64" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={darkText ? "#240C52" : "#3B0764"} />
-            <stop offset="52%" stopColor="#14052E" />
-            <stop offset="100%" stopColor="#05020C" />
+          <linearGradient id={bgId} x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={darkText ? "#1A0A36" : "#220A47"} />
+            <stop offset="100%" stopColor="#07030F" />
           </linearGradient>
-          <linearGradient id={rimId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.85" />
-            <stop offset="45%" stopColor="#C084FC" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.16" />
+          <linearGradient id={leftId} x1="12" y1="50" x2="34" y2="12" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#7C3AED" />
+            <stop offset="65%" stopColor="#C084FC" />
+            <stop offset="100%" stopColor="#FFFFFF" />
           </linearGradient>
-          <linearGradient id={arcId} x1="12" y1="14" x2="52" y2="52" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F5D0FE" />
-            <stop offset="45%" stopColor="#A855F7" />
-            <stop offset="100%" stopColor="#6D28D9" />
+          <linearGradient id={rightId} x1="52" y1="50" x2="30" y2="12" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#E11D48" />
+            <stop offset="55%" stopColor="#F472B6" />
+            <stop offset="100%" stopColor="#FEF08A" />
           </linearGradient>
-          <linearGradient id={boltId} x1="30" y1="40" x2="50" y2="12" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#F59E0B" />
-            <stop offset="55%" stopColor="#FACC15" />
-            <stop offset="100%" stopColor="#FEF9C3" />
+          <linearGradient id={coreId} x1="32" y1="22" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#E9D5FF" />
           </linearGradient>
-          <radialGradient id={glowId} cx="42" cy="20" r="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FACC15" stopOpacity="0.42" />
-            <stop offset="55%" stopColor="#A855F7" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#05020C" stopOpacity="0" />
-          </radialGradient>
         </defs>
 
-        {/* Luxury obsidian-violet squircle with warm gold-violet rim */}
-        <rect width="64" height="64" rx="18" fill={`url(#${bgId})`} />
-        <rect width="64" height="64" rx="18" fill={`url(#${glowId})`} />
+        {/* Pure velvet obsidian squircle with hairline sheen */}
+        <rect width="64" height="64" rx="17" fill={`url(#${bgId})`} />
         <rect
-          x="1.2"
-          y="1.2"
-          width="61.6"
-          height="61.6"
-          rx="16.8"
-          stroke={`url(#${rimId})`}
-          strokeWidth="1.6"
+          x="1"
+          y="1"
+          width="62"
+          height="62"
+          rx="16"
+          stroke="#FFFFFF"
+          strokeOpacity="0.16"
+          strokeWidth="1.2"
         />
 
-        {/* Delicate tilted orbital sales ring */}
-        <ellipse
-          cx="32"
-          cy="33"
-          rx="23"
-          ry="11"
-          transform="rotate(-24 32 33)"
-          stroke="#E9D5FF"
-          strokeOpacity="0.32"
-          strokeWidth="1.5"
-        />
-
-        {/* Sculpted thick geometric "G" power arc */}
+        {/* Left sweeping ascent blade */}
         <path
-          d="M44.5 21.5A17.5 17.5 0 1 0 49.2 33.5H34.5"
-          stroke={`url(#${arcId})`}
-          strokeWidth="7.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          d="M32 10C21.5 18 14 30.5 14 44.5C14 48.2 15 50.8 16.5 52C20.5 46.8 25.5 39.2 32 35.5C27 31 24.5 23.5 32 10Z"
+          fill={`url(#${leftId})`}
         />
 
-        {/* Electric gold lightning spark shooting out of the G (global sales capture) */}
+        {/* Right sweeping mirror blade */}
         <path
-          d="M36.5 32.5L43.5 20.5H37.8L46.8 11.2L41.8 22.8H47.6L36.5 32.5Z"
-          fill={`url(#${boltId})`}
-          stroke="#FEF9C3"
-          strokeWidth="0.8"
-          strokeLinejoin="round"
+          d="M32 10C42.5 18 50 30.5 50 44.5C50 48.2 49 50.8 47.5 52C43.5 46.8 38.5 39.2 32 35.5C37 31 39.5 23.5 32 10Z"
+          fill={`url(#${rightId})`}
+        />
+
+        {/* Luminous floating horizon diamond core (negative-space focal mark) */}
+        <path
+          d="M32 25L37.5 33L32 41L26.5 33L32 25Z"
+          fill={`url(#${coreId})`}
         />
       </svg>
       {showText && (
         <span
-          className={`text-[18px] font-extrabold tracking-tight ${
-            darkText ? "text-[#120726]" : "text-white"
+          className={`text-[18px] font-bold tracking-tight ${
+            darkText ? "text-[#110722]" : "text-white"
           }`}
         >
           Growth
           <span
             className={
               darkText
-                ? "bg-gradient-to-r from-[#7C3AED] to-[#D97706] bg-clip-text text-transparent"
-                : "bg-gradient-to-r from-[#E9D5FF] to-[#FDE047] bg-clip-text text-transparent"
+                ? "text-[#7C3AED]"
+                : "text-[#E9D5FF]"
             }
           >
             AI

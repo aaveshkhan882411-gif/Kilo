@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/icon.svg?v=6", type: "image/svg+xml" },
-      { url: "/icon-192.png?v=6", sizes: "192x192", type: "image/png" },
+      { url: "/icon.svg?v=7", type: "image/svg+xml" },
+      { url: "/icon-192.png?v=7", sizes: "192x192", type: "image/png" },
     ],
-    shortcut: "/icon.svg?v=6",
-    apple: "/icon-192.png?v=6",
+    shortcut: "/icon.svg?v=7",
+    apple: "/icon-192.png?v=7",
   },
 }
 
