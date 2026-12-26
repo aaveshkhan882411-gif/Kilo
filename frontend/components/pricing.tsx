@@ -162,7 +162,7 @@ export function Pricing() {
                 : plan.id === "premium"
                 ? "bg-gradient-to-br from-[#3B0764] via-[#6D28D9] to-[#A21CAF] text-white border-amber-300/75 shadow-[0_24px_60px_rgba(109,40,217,0.42)] ring-2 ring-amber-300/35"
                 : plan.id === "enterprise"
-                ? "bg-gradient-to-br from-[#EEF2FF] via-[#F5D0FE]/45 to-[#FFFFFF] text-[#120726] border-[#6366F1]/45 shadow-[0_14px_36px_rgba(99,102,241,0.18)] hover:border-[#6366F1]"
+                ? "bg-gradient-to-br from-[#EEF2FF] via-[#F8E8FF] to-[#FFFFFF] text-[#120726] shadow-[0_14px_36px_rgba(99,102,241,0.18)]"
                 : "bg-gradient-to-br from-[#0B0617] via-[#1E0A5E] to-[#4C1D95] text-white border-amber-300/55 shadow-[0_22px_58px_rgba(15,3,40,0.5)] hover:border-amber-300"
 
             const priceClass =
@@ -194,7 +194,7 @@ export function Pricing() {
                 className={`h-full rounded-[24px] p-6 flex flex-col ${cardTheme}`}
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <h3 className="text-lg font-extrabold tracking-tight">{plan.name}</h3>
+                  <h3 className="text-[17px] font-extrabold tracking-tight truncate">{plan.name}</h3>
                   {plan.popular ? (
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-300 text-[#1E0A5E] shadow-sm">
                       <Crown className="w-2.5 h-2.5" />
@@ -202,7 +202,7 @@ export function Pricing() {
                     </span>
                   ) : (
                     <span
-                      className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                      className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0 ${
                         isDark
                           ? "bg-amber-300/20 text-amber-200 border border-amber-300/40"
                           : "bg-purple-600/10 text-[#6D28D9] border border-purple-300/50"
