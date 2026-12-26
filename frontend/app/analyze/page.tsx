@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react"
 import Link from "next/link"
+import { ArrowRight, Globe, Mail, MessageCircle, Phone, Sparkles } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { ApiError, dashboardApi, WebsiteAnalysisResult } from "@/lib/api"
 
@@ -38,7 +39,7 @@ export default function AnalyzePage() {
       <div className="max-w-4xl w-full mx-auto px-6 pt-28 pb-16">
         <h1 className="text-4xl font-bold mb-3">Website Intelligence</h1>
         <p className="text-gray-400 mb-8">
-          Enter any public website URL to scan CTAs, contact channels, structured data, bottlenecks, and AI automation opportunities.
+          Enter any public website or e-commerce store URL to scan CTAs, buttons, WhatsApp/email/phone channels, structured data, bottlenecks, and AI automation opportunities.
         </p>
 
         <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 flex flex-col md:flex-row gap-4 mb-8">
@@ -69,62 +70,135 @@ export default function AnalyzePage() {
         )}
 
         {result && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="glass rounded-2xl p-6">
-              <h2 className="text-lg font-semibold mb-3 text-purple-200">Overview</h2>
-              <p className="text-sm text-gray-300">
-                <span className="text-gray-500">Business:</span>{" "}
-                {result.business_name || "Unknown"}
-              </p>
-              <p className="text-sm text-gray-300 mt-1">
-                <span className="text-gray-500">Discovered pages:</span>{" "}
-                {result.page_count}
-              </p>
-              <p className="text-sm text-gray-300 mt-1">
-                <span className="text-gray-500">CTAs found:</span>{" "}
-                {result.ctas.length}
-              </p>
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="glass rounded-2xl p-6 space-y-2">
+                <h2 className="text-lg font-semibold mb-2 text-purple-200 inline-flex items-center gap-2">
+                  <Globe className="w-4 h-4" />
+                  Overview
+                </h2>
+                <p className="text-sm text-gray-300">
+                  <span className="text-gray-500">Business:</span>{" "}
+                  <strong className="text-white">{result.business_name || "Unknown"}</strong>
+                </p>
+                <p className="text-sm text-gray-300">
+                  <span className="text-gray-500">Discovered pages:</span>{" "}
+                  {result.page_count}
+                </p>
+                <p className="text-sm text-gray-300">
+                  <span className="text-gray-500">CTAs found:</span>{" "}
+                  <strong className={result.ctas.length > 0 ? "text-green-300" : "text-yellow-300"}>
+                    {result.ctas.length}
+                  </strong>
+                </p>
+                {result.ctas.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-2">
+                    {result.ctas.map((cta, idx) => (
+                      <span
+                        key={idx}
+                        className="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-400/35 text-purple-100"
+                      >
+                        {cta}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="glass rounded-2xl p-6">
+                <h2 className="text-lg font-semibold mb-3 text-purple-200">Contact Methods</h2>
+                {result.contact_methods.length === 0 ? (
+                  <p className="text-sm text-gray-400">No direct email, phone, or WhatsApp links detected.</p>
+                ) : (
+                  <ul className="space-y-2 text-sm text-gray-200">
+                    {result.contact_methods.map((item, idx) => {
+                      const kind = (item.type || "contact").toLowerCase()
+                      return (
+                        <li key={idx} className="flex items-center gap-2 break-all">
+                          {kind === "email" ? (
+                            <Mail className="w-4 h-4 text-purple-300 shrink-0" />
+                          ) : kind === "whatsapp" ? (
+                            <MessageCircle className="w-4 h-4 text-green-400 shrink-0" />
+                          ) : (
+                            <Phone className="w-4 h-4 text-purple-300 shrink-0" />
+                          )}
+                          <span className="capitalize text-xs text-gray-400">{kind}:</span>
+                          <span>{item.value}</span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
+              </div>
+
+              <div className="glass rounded-2xl p-6">
+                <h2 className="text-lg font-semibold mb-3 text-yellow-300">Bottlenecks</h2>
+                {result.bottlenecks.length === 0 ? (
+                  <p className="text-sm text-gray-400">No major bottlenecks detected.</p>
+                ) : (
+                  <ul className="list-disc list-inside space-y-1.5 text-sm text-gray-200">
+                    {result.bottlenecks.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="glass rounded-2xl p-6">
+                <h2 className="text-lg font-semibold mb-3 text-green-300">AI Opportunities</h2>
+                {result.opportunities.length === 0 ? (
+                  <p className="text-sm text-gray-400">All baseline signals look healthy.</p>
+                ) : (
+                  <ul className="list-disc list-inside space-y-1.5 text-sm text-gray-200">
+                    {result.opportunities.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
 
-            <div className="glass rounded-2xl p-6">
-              <h2 className="text-lg font-semibold mb-3 text-purple-200">Contact Methods</h2>
-              {result.contact_methods.length === 0 ? (
-                <p className="text-sm text-gray-400">No direct email/phone links detected.</p>
-              ) : (
-                <ul className="space-y-2 text-sm text-gray-200">
-                  {result.contact_methods.map((item, idx) => (
-                    <li key={idx}>
-                      {item.type}: {item.value}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            {(result.products.length > 0 || result.services.length > 0) && (
+              <div className="glass rounded-2xl p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                {result.products.length > 0 && (
+                  <div>
+                    <h3 className="text-sm font-semibold text-purple-200 mb-2">Products Detected</h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {result.products.slice(0, 12).map((p, i) => (
+                        <span key={i} className="text-xs px-2.5 py-1 rounded-full bg-white/10 text-gray-100">
+                          {p}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {result.services.length > 0 && (
+                  <div>
+                    <h3 className="text-sm font-semibold text-purple-200 mb-2">Services Detected</h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {result.services.slice(0, 12).map((s, i) => (
+                        <span key={i} className="text-xs px-2.5 py-1 rounded-full bg-white/10 text-gray-100">
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
-            <div className="glass rounded-2xl p-6">
-              <h2 className="text-lg font-semibold mb-3 text-yellow-300">Bottlenecks</h2>
-              {result.bottlenecks.length === 0 ? (
-                <p className="text-sm text-gray-400">No major bottlenecks detected.</p>
-              ) : (
-                <ul className="list-disc list-inside space-y-1 text-sm text-gray-200">
-                  {result.bottlenecks.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            <div className="glass rounded-2xl p-6">
-              <h2 className="text-lg font-semibold mb-3 text-green-300">AI Opportunities</h2>
-              {result.opportunities.length === 0 ? (
-                <p className="text-sm text-gray-400">All baseline signals look healthy.</p>
-              ) : (
-                <ul className="list-disc list-inside space-y-1 text-sm text-gray-200">
-                  {result.opportunities.map((item, idx) => (
-                    <li key={idx}>{item}</li>
-                  ))}
-                </ul>
-              )}
+            <div className="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-purple-400/30">
+              <div className="flex items-center gap-2.5 text-sm text-purple-100">
+                <Sparkles className="w-4 h-4 text-purple-300 shrink-0" />
+                <span>Ready to fix these bottlenecks automatically with your 20 AI agents?</span>
+              </div>
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 transition"
+              >
+                <span>Open Autopilot Dashboard</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         )}
