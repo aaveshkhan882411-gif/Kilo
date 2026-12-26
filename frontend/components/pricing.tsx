@@ -155,24 +155,54 @@ export function Pricing() {
                 ? Math.round(plan.monthly / plan.agents)
                 : Math.round(plan.annual / 12 / plan.agents)
 
+            const isDark = plan.id === "premium" || plan.id === "autonomous"
+            const cardTheme =
+              plan.id === "standard"
+                ? "bg-gradient-to-br from-[#FFFFFF] via-[#F3E8FF] to-[#E0E7FF] text-[#120726] border-[#A855F7]/40 shadow-[0_14px_36px_rgba(124,58,237,0.16)] hover:border-[#7C3AED]"
+                : plan.id === "premium"
+                ? "bg-gradient-to-br from-[#3B0764] via-[#6D28D9] to-[#A21CAF] text-white border-amber-300/75 shadow-[0_24px_60px_rgba(109,40,217,0.42)] ring-2 ring-amber-300/35"
+                : plan.id === "enterprise"
+                ? "bg-gradient-to-br from-[#EEF2FF] via-[#F5D0FE]/45 to-[#FFFFFF] text-[#120726] border-[#6366F1]/45 shadow-[0_14px_36px_rgba(99,102,241,0.18)] hover:border-[#6366F1]"
+                : "bg-gradient-to-br from-[#0B0617] via-[#1E0A5E] to-[#4C1D95] text-white border-amber-300/55 shadow-[0_22px_58px_rgba(15,3,40,0.5)] hover:border-amber-300"
+
+            const priceClass =
+              plan.id === "premium"
+                ? "bg-gradient-to-r from-[#FFFFFF] via-[#FEF08A] to-[#FDE68A] bg-clip-text text-transparent"
+                : plan.id === "autonomous"
+                ? "bg-gradient-to-r from-[#FDE68A] via-[#F5D0FE] to-[#FFFFFF] bg-clip-text text-transparent"
+                : plan.id === "enterprise"
+                ? "bg-gradient-to-r from-[#4338CA] to-[#9333EA] bg-clip-text text-transparent"
+                : "bg-gradient-to-r from-[#5B21B6] to-[#C026D3] bg-clip-text text-transparent"
+
+            const btnTheme =
+              plan.id === "premium"
+                ? "bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 text-[#1E0A5E] hover:brightness-105 shadow-[0_10px_28px_rgba(251,191,36,0.38)]"
+                : plan.id === "autonomous"
+                ? "bg-gradient-to-r from-[#F59E0B] via-[#A855F7] to-[#EC4899] text-white hover:opacity-95 shadow-[0_10px_28px_rgba(217,70,239,0.35)]"
+                : plan.id === "enterprise"
+                ? "bg-gradient-to-r from-[#4F46E5] to-[#9333EA] text-white hover:opacity-95 shadow-md"
+                : "bg-gradient-to-r from-[#6D28D9] to-[#C026D3] text-white hover:opacity-95 shadow-md"
+
             return (
               <div
                 key={plan.id}
-                className={`rounded-2xl p-6 flex flex-col border transition hover:-translate-y-1 ${
-                  plan.popular
-                    ? "bg-[#1E0A5E] text-white border-[#6D28D9] shadow-[0_22px_54px_rgba(109,40,217,0.3)]"
-                    : "bg-[#FAF5FF] text-[#111827] border-[#EDE9FE] hover:border-[#C4B5FD]"
-                }`}
+                className={`rounded-3xl p-6 flex flex-col border transition duration-200 hover:-translate-y-1.5 ${cardTheme}`}
               >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <h3 className="text-lg font-bold">{plan.name}</h3>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <h3 className="text-lg font-extrabold tracking-tight">{plan.name}</h3>
                   {plan.popular ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#7C3AED] text-white">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-300 text-[#1E0A5E] shadow-sm">
                       <Crown className="w-2.5 h-2.5" />
                       Popular
                     </span>
                   ) : (
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-[#6D28D9]">
+                    <span
+                      className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                        isDark
+                          ? "bg-amber-300/20 text-amber-200 border border-amber-300/40"
+                          : "bg-purple-600/10 text-[#6D28D9] border border-purple-300/50"
+                      }`}
+                    >
                       {plan.trial}
                     </span>
                   )}
@@ -180,24 +210,24 @@ export function Pricing() {
 
                 {cycle === "promo" && (
                   <>
-                    <div className="text-3xl font-bold">
-                      ${plan.promoMonthly.toLocaleString("en-US")}
-                      <span className={`text-sm font-normal ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>/mo</span>
+                    <div className="text-3xl font-extrabold flex items-baseline gap-0.5">
+                      <span className={priceClass}>${plan.promoMonthly.toLocaleString("en-US")}</span>
+                      <span className={`text-sm font-medium ${isDark ? "text-purple-100/80" : "text-gray-600"}`}>/mo</span>
                     </div>
-                    <p className={`text-xs mt-1 ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>
-                      <span className="line-through opacity-75">${plan.monthly.toLocaleString("en-US")}</span>{" "}
-                      · Save ${savingsTwoMo.toLocaleString("en-US")} (2 mo)
+                    <p className={`text-xs mt-1 ${isDark ? "text-amber-100/90" : "text-[#4C1D95]"}`}>
+                      <span className="line-through opacity-70">${plan.monthly.toLocaleString("en-US")}</span>{" "}
+                      · Save <strong className={isDark ? "text-amber-300" : "text-emerald-600"}>${savingsTwoMo.toLocaleString("en-US")}</strong> (2 mo)
                     </p>
                   </>
                 )}
 
                 {cycle === "monthly" && (
                   <>
-                    <div className="text-3xl font-bold">
-                      ${plan.monthly.toLocaleString("en-US")}
-                      <span className={`text-sm font-normal ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>/mo</span>
+                    <div className="text-3xl font-extrabold flex items-baseline gap-0.5">
+                      <span className={priceClass}>${plan.monthly.toLocaleString("en-US")}</span>
+                      <span className={`text-sm font-medium ${isDark ? "text-purple-100/80" : "text-gray-600"}`}>/mo</span>
                     </div>
-                    <p className={`text-xs mt-1 ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>
+                    <p className={`text-xs mt-1 ${isDark ? "text-amber-100/90" : "text-[#4C1D95]"}`}>
                       Promo: ${plan.promoMonthly.toLocaleString("en-US")}/mo for first 2 months
                     </p>
                   </>
@@ -205,31 +235,31 @@ export function Pricing() {
 
                 {cycle === "annual" && (
                   <>
-                    <div className="text-3xl font-bold">
-                      ${plan.annual.toLocaleString("en-US")}
-                      <span className={`text-sm font-normal ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>/yr</span>
+                    <div className="text-3xl font-extrabold flex items-baseline gap-0.5">
+                      <span className={priceClass}>${plan.annual.toLocaleString("en-US")}</span>
+                      <span className={`text-sm font-medium ${isDark ? "text-purple-100/80" : "text-gray-600"}`}>/yr</span>
                     </div>
-                    <p className={`text-xs mt-1 ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>
+                    <p className={`text-xs mt-1 ${isDark ? "text-amber-100/90" : "text-[#4C1D95]"}`}>
                       Billed annually in USD · Priority lock-in
                     </p>
                   </>
                 )}
 
                 <div
-                  className={`mt-2.5 inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold whitespace-nowrap ${
-                    plan.popular
-                      ? "bg-white/15 text-purple-100"
-                      : "bg-white border border-purple-200 text-[#6D28D9]"
+                  className={`mt-3 inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold whitespace-nowrap ${
+                    isDark
+                      ? "bg-white/15 text-amber-100 border border-white/15"
+                      : "bg-white/90 border border-purple-200 text-[#5B21B6]"
                   }`}
                 >
-                  <Zap className="w-2.5 h-2.5 shrink-0" />
+                  <Zap className={`w-2.5 h-2.5 shrink-0 ${isDark ? "text-amber-300" : "text-[#7C3AED]"}`} />
                   ~${perAgent}/agent · ${plan.annual.toLocaleString("en-US")}/yr
                 </div>
 
-                <ul className={`space-y-2 my-5 text-xs flex-1 ${plan.popular ? "text-purple-100" : "text-[#374151]"}`}>
+                <ul className={`space-y-2.5 my-5 text-xs flex-1 ${isDark ? "text-purple-50" : "text-[#1F2937]"}`}>
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-center gap-2">
-                      <Check className={`w-3.5 h-3.5 shrink-0 ${plan.popular ? "text-purple-300" : "text-[#6D28D9]"}`} />
+                      <Check className={`w-3.5 h-3.5 shrink-0 ${isDark ? "text-amber-300" : "text-emerald-600"}`} />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -237,11 +267,7 @@ export function Pricing() {
 
                 <Link
                   href={`/signup?plan=${plan.id}&cycle=${cycle === "annual" ? "annual" : "monthly"}`}
-                  className={`w-full py-2.5 rounded-full text-xs font-semibold text-center transition ${
-                    plan.popular
-                      ? "bg-white text-[#1E0A5E] hover:bg-purple-50"
-                      : "bg-[#6D28D9] text-white hover:bg-[#5B21B6]"
-                  }`}
+                  className={`w-full py-2.5 rounded-full text-xs font-bold text-center transition ${btnTheme}`}
                 >
                   Try {plan.name} ({plan.agents} Agents)
                 </Link>

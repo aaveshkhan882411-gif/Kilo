@@ -24,7 +24,7 @@ interface SpeechRecognitionInstance {
   stop: () => void
 }
 
-const QUICK_PROMPTS = ["Grow my sales", "Show USD pricing", "Owner login", "Analyze my website"]
+const QUICK_PROMPTS = ["20 Agents", "Show USD pricing", "Analyze my website", "Open Dashboard"]
 
 export function smartLocalIntent(raw: string): {
   reply: string
@@ -35,9 +35,17 @@ export function smartLocalIntent(raw: string): {
   if (/(owner|login|sign in|signin|account|password|email login)/.test(q)) {
     return {
       reply:
-        "Open Owner / Account Sign In to log in with your owner email or Continue with Google. Owners get 20/20 agents & all 4 bonus tools free forever.",
-      actionLabel: "Open Owner Login",
+        "Sign in with Continue with Google or your email & password to open your GrowthAI workspace.",
+      actionLabel: "Open Sign In",
       actionUrl: "/login",
+    }
+  }
+  if (/(agent|workforce|team|20|hire|global|globe)/.test(q)) {
+    return {
+      reply:
+        "GrowthAI includes 20 connected AI agents — AI Sales, AI Voice, AI Email, AI WhatsApp, AI CRM, AI Analytics & more — capturing leads 24/7 worldwide.",
+      actionLabel: "Explore 20 Agents",
+      actionUrl: "/#workforce",
     }
   }
   if (/(price|pricing|cost|plan|usd|annual|discount|promo|sale)/.test(q)) {
@@ -196,7 +204,7 @@ export function VoiceCommandAgent() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={500}
-          placeholder={listening ? "Listening..." : "Ask GrowthAI anything — e.g. 'Owner login', 'Show pricing'..."}
+          placeholder={listening ? "Listening..." : "Ask GrowthAI anything — e.g. '20 Agents', 'Show pricing'..."}
           className="flex-1 bg-transparent px-2 py-2 text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none"
         />
 

@@ -72,22 +72,22 @@ export default function AnalyzePage() {
         {result && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="glass rounded-2xl p-6 space-y-2">
-                <h2 className="text-lg font-semibold mb-2 text-purple-200 inline-flex items-center gap-2">
-                  <Globe className="w-4 h-4" />
+              <div className="rounded-2xl border border-purple-400/35 bg-gradient-to-br from-[#231047]/95 via-[#170A32]/90 to-[#110824]/95 p-6 space-y-2 shadow-[0_18px_45px_rgba(109,40,217,0.22)]">
+                <h2 className="text-lg font-semibold mb-2 text-fuchsia-200 inline-flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-purple-300" />
                   Overview
                 </h2>
-                <p className="text-sm text-gray-300">
-                  <span className="text-gray-500">Business:</span>{" "}
+                <p className="text-sm text-purple-100/90">
+                  <span className="text-purple-300/75">Business:</span>{" "}
                   <strong className="text-white">{result.business_name || "Unknown"}</strong>
                 </p>
-                <p className="text-sm text-gray-300">
-                  <span className="text-gray-500">Discovered pages:</span>{" "}
+                <p className="text-sm text-purple-100/90">
+                  <span className="text-purple-300/75">Discovered pages:</span>{" "}
                   {result.page_count}
                 </p>
-                <p className="text-sm text-gray-300">
-                  <span className="text-gray-500">CTAs found:</span>{" "}
-                  <strong className={result.ctas.length > 0 ? "text-green-300" : "text-yellow-300"}>
+                <p className="text-sm text-purple-100/90">
+                  <span className="text-purple-300/75">CTAs found:</span>{" "}
+                  <strong className={result.ctas.length > 0 ? "text-emerald-300" : "text-rose-300"}>
                     {result.ctas.length}
                   </strong>
                 </p>
@@ -96,7 +96,7 @@ export default function AnalyzePage() {
                     {result.ctas.map((cta, idx) => (
                       <span
                         key={idx}
-                        className="text-[11px] px-2.5 py-1 rounded-full bg-purple-500/20 border border-purple-400/35 text-purple-100"
+                        className="text-[11px] px-2.5 py-1 rounded-full bg-gradient-to-r from-purple-500/30 to-fuchsia-500/30 border border-fuchsia-300/40 text-white"
                       >
                         {cta}
                       </span>
@@ -105,24 +105,24 @@ export default function AnalyzePage() {
                 )}
               </div>
 
-              <div className="glass rounded-2xl p-6">
-                <h2 className="text-lg font-semibold mb-3 text-purple-200">Contact Methods</h2>
+              <div className="rounded-2xl border border-indigo-400/35 bg-gradient-to-br from-[#161542]/95 via-[#131036]/90 to-[#0E0926]/95 p-6 shadow-[0_18px_45px_rgba(79,70,229,0.2)]">
+                <h2 className="text-lg font-semibold mb-3 text-indigo-200">Contact Methods</h2>
                 {result.contact_methods.length === 0 ? (
-                  <p className="text-sm text-gray-400">No direct email, phone, or WhatsApp links detected.</p>
+                  <p className="text-sm text-indigo-200/70">No direct email, phone, or WhatsApp links detected.</p>
                 ) : (
-                  <ul className="space-y-2 text-sm text-gray-200">
+                  <ul className="space-y-2 text-sm text-indigo-50">
                     {result.contact_methods.map((item, idx) => {
                       const kind = (item.type || "contact").toLowerCase()
                       return (
                         <li key={idx} className="flex items-center gap-2 break-all">
                           {kind === "email" ? (
-                            <Mail className="w-4 h-4 text-purple-300 shrink-0" />
+                            <Mail className="w-4 h-4 text-fuchsia-300 shrink-0" />
                           ) : kind === "whatsapp" ? (
-                            <MessageCircle className="w-4 h-4 text-green-400 shrink-0" />
+                            <MessageCircle className="w-4 h-4 text-emerald-400 shrink-0" />
                           ) : (
-                            <Phone className="w-4 h-4 text-purple-300 shrink-0" />
+                            <Phone className="w-4 h-4 text-indigo-300 shrink-0" />
                           )}
-                          <span className="capitalize text-xs text-gray-400">{kind}:</span>
+                          <span className="capitalize text-xs text-indigo-200/70">{kind}:</span>
                           <span>{item.value}</span>
                         </li>
                       )
@@ -131,12 +131,12 @@ export default function AnalyzePage() {
                 )}
               </div>
 
-              <div className="glass rounded-2xl p-6">
-                <h2 className="text-lg font-semibold mb-3 text-yellow-300">Bottlenecks</h2>
+              <div className="rounded-2xl border border-rose-400/35 bg-gradient-to-br from-[#3B102C]/90 via-[#250B25]/90 to-[#14071F]/95 p-6 shadow-[0_18px_45px_rgba(244,63,94,0.16)]">
+                <h2 className="text-lg font-semibold mb-3 text-rose-300">Bottlenecks</h2>
                 {result.bottlenecks.length === 0 ? (
-                  <p className="text-sm text-gray-400">No major bottlenecks detected.</p>
+                  <p className="text-sm text-rose-100/75">No major bottlenecks detected.</p>
                 ) : (
-                  <ul className="list-disc list-inside space-y-1.5 text-sm text-gray-200">
+                  <ul className="list-disc list-inside space-y-1.5 text-sm text-rose-50/95">
                     {result.bottlenecks.map((item, idx) => (
                       <li key={idx}>{item}</li>
                     ))}
@@ -144,12 +144,12 @@ export default function AnalyzePage() {
                 )}
               </div>
 
-              <div className="glass rounded-2xl p-6">
-                <h2 className="text-lg font-semibold mb-3 text-green-300">AI Opportunities</h2>
+              <div className="rounded-2xl border border-emerald-400/35 bg-gradient-to-br from-[#0B2E2E]/90 via-[#0E1E2E]/90 to-[#120A26]/95 p-6 shadow-[0_18px_45px_rgba(16,185,129,0.16)]">
+                <h2 className="text-lg font-semibold mb-3 text-emerald-300">AI Opportunities</h2>
                 {result.opportunities.length === 0 ? (
-                  <p className="text-sm text-gray-400">All baseline signals look healthy.</p>
+                  <p className="text-sm text-emerald-100/75">All baseline signals look healthy.</p>
                 ) : (
-                  <ul className="list-disc list-inside space-y-1.5 text-sm text-gray-200">
+                  <ul className="list-disc list-inside space-y-1.5 text-sm text-emerald-50/95">
                     {result.opportunities.map((item, idx) => (
                       <li key={idx}>{item}</li>
                     ))}

@@ -176,6 +176,41 @@ body {
   to { transform: rotate(0deg); }
 }
 
+@keyframes globeContinentsDrift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes salesBoltPulse {
+  0%, 100% { stroke-dashoffset: 140; opacity: 0.25; }
+  35% { opacity: 1; }
+  65% { opacity: 0.95; }
+  100% { stroke-dashoffset: 0; opacity: 0.25; }
+}
+
+@keyframes goldPinPing {
+  0% { transform: scale(0.9); opacity: 0.95; }
+  70% { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.globe-drift {
+  animation: globeContinentsDrift 18s linear infinite;
+  will-change: transform;
+}
+
+.sales-lightning-arc {
+  stroke-dasharray: 24 116;
+  animation: salesBoltPulse 2.4s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.7));
+}
+
+.gold-pin-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: goldPinPing 2.2s ease-out infinite;
+}
+
 .wheel-orbit {
   animation: wheelSpin 26s linear infinite;
   will-change: transform;
