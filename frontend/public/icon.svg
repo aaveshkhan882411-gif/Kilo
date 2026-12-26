@@ -1,21 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E0A5E"/>
-      <stop offset="100%" stop-color="#090414"/>
+    <linearGradient id="bg" x1="2" y1="0" x2="62" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B0764"/>
+      <stop offset="52%" stop-color="#14052E"/>
+      <stop offset="100%" stop-color="#05020C"/>
     </linearGradient>
-    <linearGradient id="sa" x1="12" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="50%" stop-color="#C084FC"/>
-      <stop offset="100%" stop-color="#F0ABFC"/>
+    <linearGradient id="rim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#C084FC" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.16"/>
     </linearGradient>
-    <linearGradient id="sb" x1="18" y1="46" x2="50" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7C3AED"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
+    <linearGradient id="arc" x1="12" y1="14" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5D0FE"/>
+      <stop offset="45%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
     </linearGradient>
+    <linearGradient id="bolt" x1="30" y1="40" x2="50" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="55%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#FEF9C3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="42" cy="20" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#A855F7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#05020C" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="64" height="64" rx="18" fill="url(#bg)"/>
-  <path d="M45 21.5C41.8 17.5 36.8 15 31.2 15C21.7 15 14 22.6 14 32C14 41.4 21.7 49 31.2 49C40.5 49 48 42.1 48.9 33H33" stroke="url(#sa)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M34 33L47 20" stroke="url(#sb)" stroke-width="4.5" stroke-linecap="round"/>
-  <circle cx="48.5" cy="18.5" r="4" fill="#FFFFFF"/>
+  <rect width="64" height="64" rx="18" fill="url(#glow)"/>
+  <rect x="1.2" y="1.2" width="61.6" height="61.6" rx="16.8" stroke="url(#rim)" stroke-width="1.6"/>
+  <ellipse cx="32" cy="33" rx="23" ry="11" transform="rotate(-24 32 33)" stroke="#E9D5FF" stroke-opacity="0.32" stroke-width="1.5"/>
+  <path d="M44.5 21.5A17.5 17.5 0 1 0 49.2 33.5H34.5" stroke="url(#arc)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36.5 32.5L43.5 20.5H37.8L46.8 11.2L41.8 22.8H47.6L36.5 32.5Z" fill="url(#bolt)" stroke="#FEF9C3" stroke-width="0.8" stroke-linejoin="round"/>
 </svg>

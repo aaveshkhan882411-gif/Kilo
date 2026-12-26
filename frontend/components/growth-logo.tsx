@@ -11,10 +11,12 @@ export function GrowthLogo({
   showText?: boolean
   darkText?: boolean
 }) {
-  const reactId = useId()
-  const bgId = `gai-bg-${reactId.replace(/:/g, "")}`
-  const strokeA = `gai-sa-${reactId.replace(/:/g, "")}`
-  const strokeB = `gai-sb-${reactId.replace(/:/g, "")}`
+  const reactId = useId().replace(/:/g, "")
+  const bgId = `gai-bg-${reactId}`
+  const rimId = `gai-rim-${reactId}`
+  const arcId = `gai-arc-${reactId}`
+  const boltId = `gai-bolt-${reactId}`
+  const glowId = `gai-glow-${reactId}`
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
@@ -28,48 +30,92 @@ export function GrowthLogo({
         className="shrink-0"
       >
         <defs>
-          <linearGradient id={bgId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={darkText ? "#1A0A3A" : "#2E1065"} />
-            <stop offset="100%" stopColor={darkText ? "#090414" : "#120726"} />
+          <linearGradient id={bgId} x1="2" y1="0" x2="62" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={darkText ? "#240C52" : "#3B0764"} />
+            <stop offset="52%" stopColor="#14052E" />
+            <stop offset="100%" stopColor="#05020C" />
           </linearGradient>
-          <linearGradient id={strokeA} x1="12" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="50%" stopColor="#C084FC" />
-            <stop offset="100%" stopColor="#F0ABFC" />
+          <linearGradient id={rimId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.85" />
+            <stop offset="45%" stopColor="#C084FC" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.16" />
           </linearGradient>
-          <linearGradient id={strokeB} x1="18" y1="46" x2="50" y2="18" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7C3AED" />
-            <stop offset="100%" stopColor="#FFFFFF" />
+          <linearGradient id={arcId} x1="12" y1="14" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F5D0FE" />
+            <stop offset="45%" stopColor="#A855F7" />
+            <stop offset="100%" stopColor="#6D28D9" />
           </linearGradient>
+          <linearGradient id={boltId} x1="30" y1="40" x2="50" y2="12" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F59E0B" />
+            <stop offset="55%" stopColor="#FACC15" />
+            <stop offset="100%" stopColor="#FEF9C3" />
+          </linearGradient>
+          <radialGradient id={glowId} cx="42" cy="20" r="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FACC15" stopOpacity="0.42" />
+            <stop offset="55%" stopColor="#A855F7" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#05020C" stopOpacity="0" />
+          </radialGradient>
         </defs>
 
+        {/* Luxury obsidian-violet squircle with warm gold-violet rim */}
         <rect width="64" height="64" rx="18" fill={`url(#${bgId})`} />
+        <rect width="64" height="64" rx="18" fill={`url(#${glowId})`} />
+        <rect
+          x="1.2"
+          y="1.2"
+          width="61.6"
+          height="61.6"
+          rx="16.8"
+          stroke={`url(#${rimId})`}
+          strokeWidth="1.6"
+        />
 
-        {/* Dynamic rising geometric "G" ribbon arc */}
+        {/* Delicate tilted orbital sales ring */}
+        <ellipse
+          cx="32"
+          cy="33"
+          rx="23"
+          ry="11"
+          transform="rotate(-24 32 33)"
+          stroke="#E9D5FF"
+          strokeOpacity="0.32"
+          strokeWidth="1.5"
+        />
+
+        {/* Sculpted thick geometric "G" power arc */}
         <path
-          d="M45 21.5C41.8 17.5 36.8 15 31.2 15C21.7 15 14 22.6 14 32C14 41.4 21.7 49 31.2 49C40.5 49 48 42.1 48.9 33H33"
-          stroke={`url(#${strokeA})`}
-          strokeWidth="7.5"
+          d="M44.5 21.5A17.5 17.5 0 1 0 49.2 33.5H34.5"
+          stroke={`url(#${arcId})`}
+          strokeWidth="7.4"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
 
-        {/* Ascending growth slash arrow through the opening */}
+        {/* Electric gold lightning spark shooting out of the G (global sales capture) */}
         <path
-          d="M34 33L47 20"
-          stroke={`url(#${strokeB})`}
-          strokeWidth="4.5"
-          strokeLinecap="round"
+          d="M36.5 32.5L43.5 20.5H37.8L46.8 11.2L41.8 22.8H47.6L36.5 32.5Z"
+          fill={`url(#${boltId})`}
+          stroke="#FEF9C3"
+          strokeWidth="0.8"
+          strokeLinejoin="round"
         />
-        <circle cx="48.5" cy="18.5" r="4" fill="#FFFFFF" />
       </svg>
       {showText && (
         <span
-          className={`text-[18px] font-bold tracking-tight ${
+          className={`text-[18px] font-extrabold tracking-tight ${
             darkText ? "text-[#120726]" : "text-white"
           }`}
         >
-          GrowthAI
+          Growth
+          <span
+            className={
+              darkText
+                ? "bg-gradient-to-r from-[#7C3AED] to-[#D97706] bg-clip-text text-transparent"
+                : "bg-gradient-to-r from-[#E9D5FF] to-[#FDE047] bg-clip-text text-transparent"
+            }
+          >
+            AI
+          </span>
         </span>
       )}
     </span>

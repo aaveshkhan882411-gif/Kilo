@@ -16,10 +16,10 @@ class WebsiteAnalysisResponse(BaseModel):
     services: List[str] = []
     pricing: Optional[str] = None
     locations: List[str] = []
-    contact_methods: List[str] = []
+    contact_methods: List[Dict[str, str]] = []
     faqs: List[Dict[str, str]] = []
     ctas: List[str] = []
-    navigation: List[str] = []
+    navigation: List[Dict[str, str]] = []
     testimonials: List[Dict[str, str]] = []
     structured_data: Dict[str, Any] = {}
     opportunities: List[str] = []

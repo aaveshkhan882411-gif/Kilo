@@ -36,7 +36,7 @@ export function FloatingVoiceAgent() {
   const [messages, setMessages] = useState<ChatLine[]>([
     {
       role: "ai",
-      text: "Hi! I am your GrowthAI Studio Voice Agent. Ask me to open Owner Login, Pricing, Dashboard, Gmail Settings, or scan a website.",
+      text: "Hi! I am your GrowthAI Studio Voice Agent. Ask me about our 20 AI Agents, USD Pricing, Dashboard, Settings, or scan any website.",
     },
   ])
   const recRef = useRef<SpeechRecLike | null>(null)
@@ -200,7 +200,7 @@ export function FloatingVoiceAgent() {
           </div>
 
           <div className="px-3 pb-2 flex flex-wrap gap-1.5">
-            {["Owner login", "Pricing", "Dashboard", "Settings"].map((chip) => (
+            {["20 Agents", "Pricing", "Analyze Website", "Dashboard"].map((chip) => (
               <button
                 key={chip}
                 type="button"
