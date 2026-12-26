@@ -108,10 +108,12 @@ export function CinematicStory() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.26, delay: idx * 0.04 }}
-                  className="card-modern rounded-2xl p-5 flex flex-col gap-3 relative overflow-hidden"
+                  className="cine-card-agent agent-tile-wave rounded-2xl p-5 flex flex-col gap-3 relative overflow-hidden"
+                  style={{ animationDelay: `${idx * 0.4}s` }}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#A855F7] text-white shadow-md">
+                  <span className="agent-signal-rail" style={{ animationDelay: `${idx * 0.5}s` }} aria-hidden="true" />
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="agent-orb-icon inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#A855F7] text-white shadow-md">
                       <Icon className="w-5 h-5" />
                     </span>
                     <span className="text-xs font-bold tracking-widest text-purple-300">
@@ -157,7 +159,7 @@ export function CinematicStory() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/signup"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#1E0A5E] hover:bg-purple-50 transition"
+                  className="btn-sheen inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#1E0A5E] hover:bg-purple-50 transition shadow-md"
                 >
                   <span>Continue with Google</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -182,7 +184,8 @@ export function CinematicStory() {
                   <li>× Extra setup retainers</li>
                 </ul>
               </div>
-              <div className="rounded-2xl bg-white text-[#1E0A5E] p-5 shadow-xl">
+              <div className="cine-laser-gold">
+              <div className="h-full rounded-[24px] bg-white text-[#1E0A5E] p-5 shadow-xl">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">GrowthAI Autonomous</div>
                 <div className="text-3xl font-bold mt-2">$240</div>
                 <div className="text-xs text-[#6B7280] mt-1">per agent / mo (promo, 20 agents)</div>
@@ -191,6 +194,7 @@ export function CinematicStory() {
                   <li>✓ Voice + CRM + Workflows</li>
                   <li>✓ 20% off first 2 months</li>
                 </ul>
+              </div>
               </div>
             </div>
           </div>
@@ -207,9 +211,9 @@ export function CinematicStory() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.24, delay: idx * 0.025 }}
-                className="flex items-start gap-3 rounded-2xl bg-white border border-purple-100 p-4 shadow-sm"
+                className="cine-card-agent flex items-start gap-3 rounded-2xl p-4 shadow-sm"
               >
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-100 text-[#6D28D9]">
+                <span className="agent-orb-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-purple-100 to-fuchsia-100 text-[#6D28D9]">
                   <Icon className="w-4 h-4" />
                 </span>
                 <div>

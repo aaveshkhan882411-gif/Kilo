@@ -87,11 +87,11 @@ export function Pricing() {
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          className="mb-8 rounded-2xl bg-gradient-to-r from-[#1E0A5E] via-[#6D28D9] to-[#9333EA] p-4 sm:px-6 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[0_14px_38px_rgba(109,40,217,0.26)]"
+          className="mb-8 rounded-2xl banner-shimmer p-4 sm:px-6 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[0_14px_38px_rgba(109,40,217,0.32)]"
         >
           <div className="flex items-center gap-2.5 text-sm font-semibold">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 shrink-0">
-              <Flame className="w-4 h-4 text-amber-300" />
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 shrink-0 agent-orb-icon">
+              <Flame className="w-4 h-4 text-amber-300 crown-float" />
             </span>
             <span>
               Limited-Time Launch Sale: <span className="text-amber-200 font-bold">20% OFF</span> first 2 months — save $800 to $2,400 USD.
@@ -196,8 +196,8 @@ export function Pricing() {
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <h3 className="text-[17px] font-extrabold tracking-tight truncate">{plan.name}</h3>
                   {plan.popular ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-300 text-[#1E0A5E] shadow-sm">
-                      <Crown className="w-2.5 h-2.5" />
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-amber-300 text-[#1E0A5E] shadow-sm whitespace-nowrap shrink-0">
+                      <Crown className="w-2.5 h-2.5 crown-float" />
                       Popular
                     </span>
                   ) : (
@@ -272,7 +272,7 @@ export function Pricing() {
 
                 <Link
                   href={`/signup?plan=${plan.id}&cycle=${cycle === "annual" ? "annual" : "monthly"}`}
-                  className={`w-full py-2.5 rounded-full text-xs font-bold text-center transition ${btnTheme}`}
+                  className={`btn-sheen w-full py-2.5 rounded-full text-xs font-bold text-center transition ${btnTheme}`}
                 >
                   Try {plan.name} ({plan.agents} Agents)
                 </Link>
@@ -305,8 +305,9 @@ export function Pricing() {
               { title: "Daily Morning Brief", desc: "Live leads, deals & tasks to your Gmail" },
               { title: "Browser Voice + BYO Phone", desc: "Unlimited web voice; optional own SIM key" },
             ].map((b) => (
-              <div key={b.title} className="rounded-xl bg-white border border-purple-100 p-3.5 shadow-sm">
-                <div className="font-bold text-[#1E0A5E] flex items-center gap-1.5">
+              <div key={b.title} className="cine-card-agent rounded-xl p-3.5 shadow-sm">
+                <span className="agent-signal-rail" aria-hidden="true" />
+                <div className="font-bold text-[#1E0A5E] flex items-center gap-1.5 pt-0.5">
                   <Check className="w-3.5 h-3.5 text-[#6D28D9] shrink-0" />
                   <span>{b.title}</span>
                 </div>
@@ -317,10 +318,11 @@ export function Pricing() {
         </div>
 
         {/* GrowthAI Membership Club */}
-        <div className="mt-7 rounded-2xl bg-[#FAF5FF] border border-[#DDD6FE] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-7 cine-laser-violet">
+        <div className="rounded-[24px] bg-gradient-to-r from-[#FAF5FF] via-white to-[#F5D0FE]/40 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">
-              <Crown className="w-3.5 h-3.5" />
+              <Crown className="w-3.5 h-3.5 crown-float" />
               Optional Add-On
             </div>
             <h3 className="text-lg font-bold text-[#1E0A5E]">GrowthAI Membership Club</h3>
@@ -331,10 +333,11 @@ export function Pricing() {
           </div>
           <Link
             href="/signup?plan=membership"
-            className="px-6 py-2.5 rounded-full bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-[#2E1065] transition shrink-0"
+            className="btn-sheen px-6 py-2.5 rounded-full bg-gradient-to-r from-[#1E0A5E] to-[#6D28D9] text-white text-xs font-semibold hover:opacity-95 transition shrink-0 shadow-lg"
           >
             Join Club →
           </Link>
+        </div>
         </div>
 
         {/* Complete small-print pricing & add-on summary grid */}

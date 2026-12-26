@@ -374,6 +374,137 @@ body {
   transform: translateY(-5px) scale(1.015);
 }
 
+/* Heavy Agent Card & Payment/Pricing Animation Suite (60fps GPU) */
+@keyframes signalRailSlide {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes agentDotPing {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 42, 85, 0.75); }
+  70% { transform: scale(1.15); box-shadow: 0 0 0 7px rgba(255, 42, 85, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 42, 85, 0); }
+}
+
+@keyframes agentTileWave {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes miniBarPulse {
+  0%, 100% { transform: scaleY(0.32); opacity: 0.55; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes dotWave {
+  0%, 100% { opacity: 0.25; transform: scale(0.72); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes circuitTravel {
+  0% { left: -12%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 108%; opacity: 0; }
+}
+
+@keyframes iconAuraPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.45), 0 6px 18px rgba(109, 40, 217, 0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(232, 121, 249, 0.14), 0 8px 24px rgba(255, 42, 85, 0.26); }
+}
+
+@keyframes btnSheenSweep {
+  0%, 35% { left: -90%; }
+  75%, 100% { left: 140%; }
+}
+
+@keyframes bannerFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes crownBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-3px) rotate(3deg); }
+}
+
+.agent-signal-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #7c3aed 28%, #ff2a55 52%, #facc15 74%, transparent 100%);
+  background-size: 200% 100%;
+  animation: signalRailSlide 3.4s linear infinite;
+}
+
+.agent-live-dot {
+  animation: agentDotPing 1.8s ease-out infinite;
+}
+
+.agent-tile-wave {
+  animation: agentTileWave 4.6s ease-in-out infinite;
+}
+
+.agent-tile-wave:hover {
+  animation-play-state: paused;
+}
+
+.agent-mini-bar {
+  transform-origin: bottom center;
+  animation: miniBarPulse 1.6s ease-in-out infinite;
+}
+
+.agent-dot-wave {
+  animation: dotWave 1.5s ease-in-out infinite;
+}
+
+.agent-circuit-spark {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 4px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent, #facc15, #ff2a55);
+  box-shadow: 0 0 10px rgba(255, 42, 85, 0.85);
+  animation: circuitTravel 2.4s linear infinite;
+}
+
+.agent-orb-icon {
+  animation: iconAuraPulse 3s ease-in-out infinite;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -90%;
+  width: 55%;
+  height: 100%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: btnSheenSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.banner-shimmer {
+  background: linear-gradient(120deg, #1e0a5e, #6d28d9, #be185d, #7c3aed, #1e0a5e);
+  background-size: 260% 260%;
+  animation: bannerFlow 6.5s ease infinite;
+}
+
+.crown-float {
+  animation: crownBounce 2.2s ease-in-out infinite;
+}
+
 .wheel-orbit {
   animation: wheelSpin 26s linear infinite;
   will-change: transform;
