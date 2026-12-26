@@ -162,9 +162,9 @@ export function SalesThreadGlobe({
 
       const cx = w / 2
       const cy = h / 2
-      const outerR = Math.min(w, h) * 0.47
-      const innerR = Math.min(w, h) * 0.335
-      const globeR = Math.min(w, h) * 0.165
+      const outerR = Math.min(w, h) * 0.475
+      const innerR = Math.min(w, h) * 0.295
+      const globeR = Math.min(w, h) * 0.16
       const elapsedSec = prefersReduced ? 0 : (now - start) / 1000
 
       // Match CSS wheel-orbit (26s CW) and wheel-orbit-reverse (36s CCW)
@@ -204,12 +204,12 @@ export function SalesThreadGlobe({
         ctx.moveTo(ex, ey)
         ctx.quadraticCurveTo(cpx, cpy, target.x, target.y)
         if (th.isSalesRed) {
-          ctx.strokeStyle = `rgba(255, 42, 85, ${th.alpha.toFixed(3)})`
+          ctx.strokeStyle = `rgba(255, 36, 80, ${th.alpha.toFixed(3)})`
         } else {
           ctx.strokeStyle =
             i % 4 === 0
-              ? `rgba(250, 204, 21, ${(th.alpha * 0.95).toFixed(3)})`
-              : `rgba(192, 132, 252, ${th.alpha.toFixed(3)})`
+              ? `rgba(217, 119, 6, ${(th.alpha * 1.15).toFixed(3)})`
+              : `rgba(124, 58, 237, ${(th.alpha * 1.25).toFixed(3)})`
         }
         ctx.lineWidth = th.width
         ctx.stroke()
@@ -253,12 +253,12 @@ export function SalesThreadGlobe({
     : "h-[380px] w-[380px] sm:h-[540px] sm:w-[540px]"
 
   const outerRingCls = compact
-    ? "h-[310px] w-[310px] sm:h-[376px] sm:w-[376px]"
-    : "h-[356px] w-[356px] sm:h-[508px] sm:w-[508px]"
+    ? "h-[314px] w-[314px] sm:h-[380px] sm:w-[380px]"
+    : "h-[362px] w-[362px] sm:h-[513px] sm:w-[513px]"
 
   const innerRingCls = compact
-    ? "h-[222px] w-[222px] sm:h-[268px] sm:w-[268px]"
-    : "h-[256px] w-[256px] sm:h-[360px] sm:w-[360px]"
+    ? "h-[196px] w-[196px] sm:h-[236px] sm:w-[236px]"
+    : "h-[224px] w-[224px] sm:h-[318px] sm:w-[318px]"
 
   const globeCls = compact
     ? "h-28 w-28 sm:h-32 sm:w-32"

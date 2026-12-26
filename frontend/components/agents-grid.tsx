@@ -87,7 +87,7 @@ export function AgentsGrid() {
             Global sales captured by 20 synced AI agents.
           </h2>
           <p className="text-xs sm:text-sm text-[#6B7280] mt-2">
-            Illustrative worldwide view — golden lightning arcs show agents capturing &amp; routing global inquiries 24/7.
+            Illustrative worldwide view — hundreds of glowing red sales threads &amp; purple neural wires plug every AI agent straight into global buyers.
           </p>
         </div>
 
