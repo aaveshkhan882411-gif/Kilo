@@ -171,7 +171,7 @@ export default function BillingPage() {
 
   return (
     <main className="min-h-screen bg-obsidian text-white">
-      <Navigation tone="dark" />
+      <Navigation />
       <div className="max-w-7xl mx-auto px-6 pt-28 pb-16 space-y-8">
         {checkingUser ? (
           <LoadingPanel
@@ -183,21 +183,21 @@ export default function BillingPage() {
             <div className="rounded-[24px] bg-gradient-to-br from-[#230B4E] via-[#14062E] to-[#080214] p-8 sm:p-10 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/25 border border-purple-300/50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-purple-100">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/20 border border-amber-300/50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">
                     <Crown className="w-3.5 h-3.5" />
                     Owner Account • No Payment Needed
                   </span>
                   <h1 className="text-3xl sm:text-4xl font-extrabold mt-3">
                     100% Free Lifetime Access — $0 Forever
                   </h1>
-                  <p className="text-sm text-zinc-200 mt-2 max-w-2xl">
+                  <p className="text-sm text-purple-100/80 mt-2 max-w-2xl">
                     Since you are the platform owner ({user?.email}), pricing &amp; checkout are hidden for your account. Every AI agent, bonus tool, voice engine &amp; self-audit tool is already unlocked for free.
                   </p>
                 </div>
                 <div className="rounded-2xl bg-white/10 border border-white/15 px-6 py-4 text-center">
-                  <div className="text-xs uppercase tracking-wider text-purple-200">Owner Plan</div>
+                  <div className="text-xs uppercase tracking-wider text-amber-200">Owner Plan</div>
                   <div className="text-4xl font-extrabold text-white mt-0.5">$0</div>
-                  <div className="text-[11px] text-zinc-200">Lifetime Unlocked</div>
+                  <div className="text-[11px] text-purple-200">Lifetime Unlocked</div>
                 </div>
               </div>
 
@@ -212,7 +212,7 @@ export default function BillingPage() {
                 ].map((feat) => (
                   <div
                     key={feat}
-                    className="rounded-xl bg-white/5 border border-white/10 px-4 py-3 flex items-center gap-2.5 text-zinc-100"
+                    className="rounded-xl bg-white/5 border border-white/10 px-4 py-3 flex items-center gap-2.5 text-purple-50"
                   >
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>{feat}</span>
@@ -223,7 +223,7 @@ export default function BillingPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/dashboard"
-                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 text-[#111113] text-sm font-bold hover:brightness-105 transition"
+                  className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 text-[#1E0A5E] text-sm font-bold hover:brightness-105 transition"
                 >
                   Open Owner Dashboard &amp; Self-Audit →
                 </Link>
@@ -235,13 +235,13 @@ export default function BillingPage() {
                 </Link>
                 <Link
                   href="/analyze"
-                  className="px-5 py-2.5 rounded-full bg-white/10 border border-white/25 text-zinc-100 text-sm font-semibold hover:bg-white/20 transition"
+                  className="px-5 py-2.5 rounded-full bg-purple-600/30 border border-purple-300/35 text-purple-100 text-sm font-semibold hover:bg-purple-600/45 transition"
                 >
                   Scan Any Website
                 </Link>
               </div>
 
-              <p className="text-xs text-zinc-400 inline-flex items-center gap-1.5">
+              <p className="text-xs text-purple-200/70 inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 Regular customers still see all Small Business ($79.20–$479.20/mo promo) &amp; Big Business ($1,599.20–$4,799.20/mo promo &amp; annual USD) plans when they sign in.
               </p>
@@ -254,7 +254,7 @@ export default function BillingPage() {
                 <h1 className="text-4xl font-bold">{t.billingTitle}</h1>
                 <p className="text-sm text-gray-400 mt-1 max-w-2xl leading-relaxed">
                   Billed strictly in USD ($) per billing period — no surprise auto-charges. Eligible first purchases include our{" "}
-                  <Link href="/terms" className="text-purple-200 hover:underline whitespace-nowrap">
+                  <Link href="/terms" className="text-cyan-300 hover:underline whitespace-nowrap">
                     7-day refund guarantee
                   </Link>
                   .
@@ -265,7 +265,7 @@ export default function BillingPage() {
                   type="button"
                   onClick={() => setCycle("monthly")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium ${
-                    cycle === "monthly" ? "bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white font-bold" : "text-gray-300"
+                    cycle === "monthly" ? "bg-purple-600 text-white" : "text-gray-300"
                   }`}
                 >
                   {t.monthly}
@@ -274,7 +274,7 @@ export default function BillingPage() {
                   type="button"
                   onClick={() => setCycle("annual")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium ${
-                    cycle === "annual" ? "bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white font-bold" : "text-gray-300"
+                    cycle === "annual" ? "bg-purple-600 text-white" : "text-gray-300"
                   }`}
                 >
                   {t.annual}
@@ -296,7 +296,7 @@ export default function BillingPage() {
             {error && (
               <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200 flex items-center justify-between gap-4">
                 <span>{error}</span>
-                <Link href="/login" className="text-zinc-200 font-semibold hover:underline shrink-0">
+                <Link href="/login" className="text-purple-200 font-semibold hover:underline shrink-0">
                   Sign In →
                 </Link>
               </div>
@@ -322,12 +322,12 @@ export default function BillingPage() {
                           className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
                             isSmallBiz
                               ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"
-                              : "bg-purple-500/20 text-purple-100 border border-purple-400/40"
+                              : "bg-purple-500/25 text-purple-200 border border-purple-400/40"
                           }`}
                         >
                           {isSmallBiz ? "Small Business" : "Big Business"}
                         </span>
-                        <div className="text-[11px] uppercase tracking-wider text-purple-200 inline-flex items-center gap-1">
+                        <div className="text-[11px] uppercase tracking-wider text-purple-300 inline-flex items-center gap-1">
                           <Sparkles className="w-3 h-3" />
                           {plan.trial_days}-day refund window
                         </div>
@@ -340,7 +340,7 @@ export default function BillingPage() {
                         </span>
                       </div>
                       {cycle === "monthly" ? (
-                        <p className="text-xs text-zinc-200 mt-1">
+                        <p className="text-xs text-purple-200 mt-1">
                           20% off first 2 mo • then ${plan.price_monthly.toLocaleString("en-US")}/mo • or ${plan.price_annual.toLocaleString("en-US")}/yr
                         </p>
                       ) : (
@@ -367,7 +367,7 @@ export default function BillingPage() {
                         type="button"
                         disabled={busyPlan !== null}
                         onClick={() => handleCheckout(plan.id, "paypal")}
-                        className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white text-xs font-bold hover:brightness-110 transition disabled:opacity-50 shadow-md"
+                        className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#10B981] text-white text-xs font-bold hover:brightness-105 transition disabled:opacity-50 shadow-md"
                       >
                         {busyPlan === `${plan.id}-paypal` ? "Opening PayPal..." : "Pay with PayPal (USD) →"}
                       </button>

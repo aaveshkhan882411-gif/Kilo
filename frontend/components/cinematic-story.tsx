@@ -146,11 +146,11 @@ export function CinematicStory() {
                 Live Demo Walkthrough
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-white">
-                See RevPilot Capture Global Leads in 24 Seconds
+                See RevPilot in 46 Seconds
               </h3>
             </div>
             <span className="text-[11px] font-medium text-cyan-200/85">
-              3D Earth Sales Demo · Self-hosted HD MP4
+              Self-hosted MP4 · Swap with your custom walkthrough anytime
             </span>
           </div>
           <div className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
@@ -158,10 +158,10 @@ export function CinematicStory() {
               controls
               playsInline
               preload="metadata"
-              poster="/demo/revpilot-demo-poster.jpg?v=13"
+              poster="/demo/revpilot-demo-poster.jpg"
               className="w-full h-auto aspect-video block bg-black"
             >
-              <source src="/demo/revpilot-demo.mp4?v=13" type="video/mp4" />
+              <source src="/demo/revpilot-demo.mp4" type="video/mp4" />
               Your browser does not support HTML5 video.
             </video>
           </div>

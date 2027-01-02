@@ -7,14 +7,14 @@ const SESSION_KEY = "revpilot_logo_intro_seen_v12"
 const INTRO_DURATION_MS = 7800
 
 const METABALL_ORBS = [
-  { x: -165, y: -115, size: 118, color: "#D4AF37", delay: 0.0 },
-  { x: 160, y: -125, size: 126, color: "#D4AF37", delay: 0.06 },
-  { x: -195, y: 85, size: 112, color: "#F3DF9B", delay: 0.09 },
-  { x: 190, y: 95, size: 124, color: "#F3DF9B", delay: 0.12 },
+  { x: -165, y: -115, size: 118, color: "#0EA5E9", delay: 0.0 },
+  { x: 160, y: -125, size: 126, color: "#10B981", delay: 0.06 },
+  { x: -195, y: 85, size: 112, color: "#34D399", delay: 0.09 },
+  { x: 190, y: 95, size: 124, color: "#38BDF8", delay: 0.12 },
   { x: 0, y: -175, size: 108, color: "#FDE047", delay: 0.04 },
-  { x: 0, y: 165, size: 116, color: "#111113", delay: 0.14 },
+  { x: 0, y: 165, size: 116, color: "#0284C7", delay: 0.14 },
   { x: -95, y: 10, size: 96, color: "#FBBF24", delay: 0.02 },
-  { x: 100, y: -10, size: 96, color: "#F3DF9B", delay: 0.05 },
+  { x: 100, y: -10, size: 96, color: "#34D399", delay: 0.05 },
 ]
 
 const COMPARE_BEATS = [
@@ -143,7 +143,7 @@ export function LogoIntroSplash() {
           <button
             type="button"
             onClick={() => setVisible(false)}
-            className="absolute right-5 top-5 z-50 rounded-full border border-zinc-300/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-zinc-100 backdrop-blur-md hover:bg-white/20 transition"
+            className="absolute right-5 top-5 z-50 rounded-full border border-cyan-200/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-cyan-50 backdrop-blur-md hover:bg-white/20 transition"
           >
             Skip →
           </button>
@@ -175,9 +175,9 @@ export function LogoIntroSplash() {
               >
                 {[
                   { cls: "top-0 left-1/2 -translate-x-1/2", bg: "from-[#FEF08A] to-[#F59E0B]" },
-                  { cls: "bottom-0 left-1/2 -translate-x-1/2", bg: "from-[#F3DF9B] to-[#111113]" },
-                  { cls: "left-0 top-1/2 -translate-y-1/2", bg: "from-[#F3DF9B] to-[#7A5B10]" },
-                  { cls: "right-0 top-1/2 -translate-y-1/2", bg: "from-[#E0F2FE] to-[#D4AF37]" },
+                  { cls: "bottom-0 left-1/2 -translate-x-1/2", bg: "from-[#38BDF8] to-[#0284C7]" },
+                  { cls: "left-0 top-1/2 -translate-y-1/2", bg: "from-[#34D399] to-[#047857]" },
+                  { cls: "right-0 top-1/2 -translate-y-1/2", bg: "from-[#E0F2FE] to-[#0EA5E9]" },
                 ].map((lobe, i) => (
                   <span
                     key={i}
@@ -206,7 +206,7 @@ export function LogoIntroSplash() {
                   initial={{ scale: 0.3 }}
                   animate={{ scale: [0.3, 2.8, 12] }}
                   transition={{ duration: 1.05, ease: [0.65, 0, 0.35, 1] }}
-                  className="h-32 w-32 rounded-full bg-gradient-to-tr from-[#FACC15] via-[#F3DF9B] to-[#D4AF37]"
+                  className="h-32 w-32 rounded-full bg-gradient-to-tr from-[#FACC15] via-[#34D399] to-[#0EA5E9]"
                 />
                 {METABALL_ORBS.map((orb, idx) => (
                   <motion.span
@@ -252,7 +252,7 @@ export function LogoIntroSplash() {
                   style={{ perspective: 900 }}
                   className="relative"
                 >
-                  <div className="absolute -inset-4 rounded-[34%] bg-gradient-to-tr from-[#D4AF37]/45 via-[#D4AF37]/35 to-[#FACC15]/40 blur-2xl" />
+                  <div className="absolute -inset-4 rounded-[34%] bg-gradient-to-tr from-[#0EA5E9]/45 via-[#10B981]/35 to-[#FACC15]/40 blur-2xl" />
                   <img
                     src="/revpilot-logo.jpg?v=11"
                     alt="RevPilot 20R AI Agents Emblem"
@@ -269,7 +269,7 @@ export function LogoIntroSplash() {
                     className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white"
                   >
                     Rev
-                    <span className="bg-gradient-to-r from-[#F3DF9B] via-[#F3DF9B] to-[#FDE047] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-[#38BDF8] via-[#34D399] to-[#FDE047] bg-clip-text text-transparent">
                       Pilot
                     </span>
                   </motion.div>
@@ -277,7 +277,7 @@ export function LogoIntroSplash() {
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    className="mx-auto mt-2 h-1.5 w-44 origin-left rounded-full bg-gradient-to-r from-[#D4AF37] via-[#D4AF37] to-[#FACC15] shadow-[0_0_20px_rgba(52,211,153,0.7)]"
+                    className="mx-auto mt-2 h-1.5 w-44 origin-left rounded-full bg-gradient-to-r from-[#0EA5E9] via-[#10B981] to-[#FACC15] shadow-[0_0_20px_rgba(52,211,153,0.7)]"
                   />
                 </div>
 
@@ -286,7 +286,7 @@ export function LogoIntroSplash() {
                   initial={{ y: 26, opacity: 0, scale: 0.95 }}
                   animate={{ y: 0, opacity: 1, scale: 1 }}
                   transition={{ duration: 0.48, delay: 0.22 }}
-                  className="relative w-full overflow-hidden rounded-3xl border border-zinc-300/30 bg-slate-950/90 px-6 py-7 sm:px-10 sm:py-9 backdrop-blur-xl shadow-[0_28px_90px_rgba(14,165,233,0.32),inset_0_1px_0_rgba(255,255,255,0.22)]"
+                  className="relative w-full overflow-hidden rounded-3xl border border-cyan-200/30 bg-slate-950/90 px-6 py-7 sm:px-10 sm:py-9 backdrop-blur-xl shadow-[0_28px_90px_rgba(14,165,233,0.32),inset_0_1px_0_rgba(255,255,255,0.22)]"
                 >
                   <AnimatePresence mode="wait">
                     {beatIndex >= 0 && COMPARE_BEATS[beatIndex] && (

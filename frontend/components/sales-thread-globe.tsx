@@ -329,8 +329,8 @@ export function SalesThreadGlobe({
                 className="absolute -translate-x-1/2 -translate-y-1/2"
                 style={{ left: `${x}%`, top: `${y}%` }}
               >
-                <div className="wheel-node-upright-reverse inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-white border border-rose-300/80 px-2 sm:px-3 py-1 sm:py-1.5 text-[9.5px] sm:text-[11px] font-bold text-[#111113] shadow-[0_10px_28px_rgba(255,42,85,0.28)] whitespace-nowrap">
-                  <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#9A7418]" />
+                <div className="wheel-node-upright-reverse inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-white border border-rose-300/80 px-2 sm:px-3 py-1 sm:py-1.5 text-[9.5px] sm:text-[11px] font-bold text-[#1E0A5E] shadow-[0_10px_28px_rgba(255,42,85,0.28)] whitespace-nowrap">
+                  <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#6D28D9]" />
                   <span>{item.label}</span>
                   <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A55] shadow-[0_0_8px_#FF2A55]" />
                 </div>
@@ -340,7 +340,7 @@ export function SalesThreadGlobe({
         </div>
 
         {/* Inner orbiting AI Agent ring */}
-        <div className={`wheel-orbit absolute z-20 ${innerRingCls} rounded-full border border-amber-300/35`}>
+        <div className={`wheel-orbit absolute z-20 ${innerRingCls} rounded-full border border-purple-400/40`}>
           {INNER_RING.map((item) => {
             const Icon = item.icon
             const rad = (item.angle * Math.PI) / 180
@@ -363,7 +363,7 @@ export function SalesThreadGlobe({
 
         {/* Center Rotating 3D World Globe */}
         <div className={`relative z-20 flex ${globeCls} flex-col items-center justify-center`}>
-          <div className="relative h-full w-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_30%,#581C87_0%,#111113_52%,#070211_100%)] border-2 border-rose-400/70 shadow-[0_0_55px_rgba(124,58,237,0.7),0_0_32px_rgba(255,42,85,0.42),inset_0_0_28px_rgba(192,132,252,0.45)]">
+          <div className="relative h-full w-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_35%_30%,#581C87_0%,#1E0A5E_52%,#070211_100%)] border-2 border-rose-400/70 shadow-[0_0_55px_rgba(124,58,237,0.7),0_0_32px_rgba(255,42,85,0.42),inset_0_0_28px_rgba(192,132,252,0.45)]">
             <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full opacity-35" aria-hidden="true">
               <ellipse cx="60" cy="60" rx="56" ry="20" fill="none" stroke="#E9D5FF" strokeWidth="0.7" />
               <ellipse cx="60" cy="60" rx="56" ry="40" fill="none" stroke="#E9D5FF" strokeWidth="0.6" />
@@ -378,7 +378,7 @@ export function SalesThreadGlobe({
                 <svg key={copy} viewBox="0 0 120 120" className="h-full w-1/2 shrink-0" aria-hidden="true">
                   <path d="M14 34c5-5 14-6 18-2 3 4 1 9-3 12-4 3-3 7 0 11 4 4 9 7 8 13-1 6-5 14-8 20-2 3-5 1-6-3-1-6-2-13-6-18-3-4-7-8-6-14 0-7 0-14 3-19z" fill="#C084FC" fillOpacity="0.68" />
                   <path d="M48 26c6-3 14-2 18 3 3 3 1 8-2 10 4 4 8 10 6 17-2 7-3 15-8 20-4 3-8 1-8-4 0-6-4-11-6-17-2-6-5-11-3-17 1-5 0-9 3-12z" fill="#E879F9" fillOpacity="0.62" />
-                  <path d="M72 28c10-4 24-2 30 6 4 6 2 14-4 17-5 2-9 6-12 10-3 3-6 2-7-2-1-4-5-6-8-9-4-3-4-10-2-15 1-3 2-5 3-7z" fill="#E5C158" fillOpacity="0.7" />
+                  <path d="M72 28c10-4 24-2 30 6 4 6 2 14-4 17-5 2-9 6-12 10-3 3-6 2-7-2-1-4-5-6-8-9-4-3-4-10-2-15 1-3 2-5 3-7z" fill="#A855F7" fillOpacity="0.7" />
                   <path d="M90 70c6-2 14 0 15 6 1 5-4 10-10 9-5 0-9-5-8-10 0-3 2-4 3-5z" fill="#FF6B8A" fillOpacity="0.6" />
                   {SALES_PINS.map((pin) => (
                     <g key={`${copy}-${pin.region}`}>
@@ -411,7 +411,7 @@ export function SalesThreadGlobe({
             ? `Simulated Demo: Sales Threads (${liveSalesThreads} Demo)`
             : `Red Threads: Your Live Sales & Leads (${liveSalesThreads})`}
         </span>
-        <span className="inline-flex items-center gap-1.5 font-semibold text-[#5B21B6]">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-purple-500">
           <span className="h-0.5 w-5 rounded-full bg-purple-400" />
           {mode === "showcase" ? `Simulated Neural Wiring (${liveNeuralThreads} Demo)` : `Neural Wiring (${liveNeuralThreads})`}
         </span>

@@ -64,7 +64,7 @@ function friendlyAgentRole(id: string): { badge: string; tone: string; hint: str
   if (key.includes("ceo") || key.includes("analyst") || key.includes("strategist") || key.includes("revenue") || key.includes("analytics")) {
     return {
       badge: "Strategy",
-      tone: "bg-zinc-100 text-zinc-800 border-zinc-300",
+      tone: "bg-indigo-50 text-indigo-700 border-indigo-200",
       hint: hint || "Tracks growth & plans revenue",
     }
   }
@@ -229,9 +229,9 @@ export default function DashboardPage() {
       value: String(stats?.total_leads ?? 0),
       helper: "New people interested in you",
       icon: Users,
-      cardCls: "bg-gradient-to-br from-violet-600 to-zinc-800 text-white border-white/20",
+      cardCls: "bg-gradient-to-br from-violet-600 to-indigo-700 text-white border-violet-400/40",
       iconCls: "bg-white/20 text-white",
-      subCls: "text-zinc-300",
+      subCls: "text-violet-100/90",
     },
     {
       label: "Customers",
@@ -263,45 +263,45 @@ export default function DashboardPage() {
   ]
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#F4F0FF] via-[#FAF8FF] to-[#EEF2FF] text-[#111113]">
+    <main className="min-h-screen bg-gradient-to-b from-[#F4F0FF] via-[#FAF8FF] to-[#EEF2FF] text-[#1E0A5E]">
       {/* Crisp High-Contrast Sticky Header */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-300/80 shadow-sm">
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-purple-200/80 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
             <Link href="/" className="shrink-0" aria-label="Go to RevPilot Homepage">
               <GrowthLogo size={26} darkText />
             </Link>
-            <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-[#18181B]">
-              <Link href="/" className="hover:text-[#D4AF37] transition font-semibold">
+            <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-[#4C1D95]">
+              <Link href="/" className="hover:text-[#7C3AED] transition font-semibold">
                 Home
               </Link>
-              <Link href="/analyze" className="hover:text-[#D4AF37] transition">
+              <Link href="/analyze" className="hover:text-[#7C3AED] transition">
                 Scan Website
               </Link>
-              <Link href="/billing" className="hover:text-[#D4AF37] transition">
+              <Link href="/billing" className="hover:text-[#7C3AED] transition">
                 {isOwner ? "Free Plan" : "Billing"}
               </Link>
-              <Link href="/settings" className="hover:text-[#D4AF37] transition">
+              <Link href="/settings" className="hover:text-[#7C3AED] transition">
                 Settings
               </Link>
             </nav>
             <Link
               href="/"
-              className="md:hidden shrink-0 rounded-full border border-zinc-300 bg-zinc-100 px-3 py-1 text-xs font-bold text-[#18181B]"
+              className="md:hidden shrink-0 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-bold text-[#4C1D95]"
             >
               Home
             </Link>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-zinc-100 border border-zinc-300 px-3 py-1 text-xs font-semibold text-[#18181B]">
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-purple-100 border border-purple-200 px-3 py-1 text-xs font-semibold text-[#5B21B6]">
               <span>{user?.full_name || "Account"}</span>
-              <span className="uppercase text-[10px] px-1.5 py-0.5 rounded-full bg-[#9A7418] text-white">
+              <span className="uppercase text-[10px] px-1.5 py-0.5 rounded-full bg-[#6D28D9] text-white">
                 {isOwner ? "Owner" : "Member"}
               </span>
             </span>
             <button
               onClick={handleLogout}
-              className="px-3.5 py-1.5 rounded-full border border-purple-300 bg-white text-xs sm:text-sm font-semibold text-[#18181B] hover:bg-zinc-100 transition"
+              className="px-3.5 py-1.5 rounded-full border border-purple-300 bg-white text-xs sm:text-sm font-semibold text-[#4C1D95] hover:bg-purple-50 transition"
             >
               Logout
             </button>
@@ -313,7 +313,7 @@ export default function DashboardPage() {
         {/* Friendly Welcome + Simple Quick-Jump Bar */}
         <section className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111113] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E0A5E] tracking-tight">
               Welcome, {user?.full_name?.split(" ")[0] || "Owner"}
             </h1>
             <p className="text-sm text-[#5B4E7A] mt-0.5">
@@ -333,7 +333,7 @@ export default function DashboardPage() {
               <a
                 key={item.href}
                 href={item.href}
-                className="rounded-full bg-white border border-zinc-300 px-3.5 py-1.5 text-[#18181B] shadow-sm hover:border-[#D4AF37] hover:bg-zinc-100 transition"
+                className="rounded-full bg-white border border-purple-200 px-3.5 py-1.5 text-[#4C1D95] shadow-sm hover:border-[#7C3AED] hover:bg-purple-50 transition"
               >
                 {item.label}
               </a>
@@ -384,7 +384,7 @@ export default function DashboardPage() {
         {/* Live Global Sales Threads (High-contrast Royal Velvet frame so red/gold wires pop!) */}
         <section
           id="sales-map"
-          className="rounded-3xl bg-gradient-to-br from-[#120726] via-[#1E0A42] to-[#0B0419] p-6 sm:p-7 text-white border border-amber-300/30 shadow-[0_22px_55px_rgba(46,16,101,0.22)] overflow-hidden scroll-mt-24"
+          className="rounded-3xl bg-gradient-to-br from-[#120726] via-[#1E0A42] to-[#0B0419] p-6 sm:p-7 text-white border border-purple-400/30 shadow-[0_22px_55px_rgba(46,16,101,0.22)] overflow-hidden scroll-mt-24"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
@@ -393,7 +393,7 @@ export default function DashboardPage() {
                   ? "Live Global Sales Map (Owner View)"
                   : "Your Live Global Sales & AI Map"}
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-200 mt-0.5">
+              <p className="text-xs sm:text-sm text-purple-100/80 mt-0.5">
                 Every new lead or sale automatically connects a new glowing red line to your AI team.
               </p>
             </div>
@@ -418,28 +418,28 @@ export default function DashboardPage() {
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div
             id="ask-ai"
-            className="relative overflow-hidden rounded-3xl bg-white border border-zinc-300 p-6 shadow-md scroll-mt-24"
+            className="relative overflow-hidden rounded-3xl bg-white border border-purple-200 p-6 shadow-md scroll-mt-24"
           >
             <span className="agent-signal-rail" aria-hidden="true" />
             <div className="flex items-center gap-2.5 mb-1">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#9A7418] to-[#D4AF37] text-white">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#9333EA] text-white">
                 <Bot className="w-4 h-4" />
               </span>
               <div>
-                <h2 className="text-lg font-bold text-[#111113]">Ask Your AI Agent</h2>
+                <h2 className="text-lg font-bold text-[#1E0A5E]">Ask Your AI Agent</h2>
                 <p className="text-xs text-[#6B7280]">Pick an agent, write your question, get instant help.</p>
               </div>
             </div>
 
             <form onSubmit={handleAskAgent} className="space-y-3.5 mt-4">
               <div>
-                <label className="block text-xs font-semibold text-[#18181B] mb-1">
+                <label className="block text-xs font-semibold text-[#4C1D95] mb-1">
                   1. Choose AI Agent
                 </label>
                 <select
                   value={selectedAgent}
                   onChange={(e) => setSelectedAgent(e.target.value)}
-                  className="w-full rounded-xl bg-[#F8F6FF] border border-zinc-300 px-3.5 py-2.5 text-sm font-medium text-[#111113] focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-purple-200"
+                  className="w-full rounded-xl bg-[#F8F6FF] border border-purple-200 px-3.5 py-2.5 text-sm font-medium text-[#1E0A5E] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-200"
                 >
                   {agents.map((agent) => (
                     <option key={agent.id} value={agent.id}>
@@ -450,7 +450,7 @@ export default function DashboardPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#18181B] mb-1">
+                <label className="block text-xs font-semibold text-[#4C1D95] mb-1">
                   2. What should the agent do?
                 </label>
                 <textarea
@@ -458,7 +458,7 @@ export default function DashboardPage() {
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder="Example: Write a friendly WhatsApp follow-up message for a new dental clinic lead..."
-                  className="w-full rounded-xl bg-[#F8F6FF] border border-zinc-300 px-3.5 py-3 text-sm text-[#111113] placeholder:text-[#8E82A8] focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-purple-200"
+                  className="w-full rounded-xl bg-[#F8F6FF] border border-purple-200 px-3.5 py-3 text-sm text-[#1E0A5E] placeholder:text-[#8E82A8] focus:outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-200"
                 />
               </div>
 
@@ -481,8 +481,8 @@ export default function DashboardPage() {
               </button>
 
               {runningAi && (
-                <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
-                  <div className="loading-bar-fast absolute inset-y-0 left-0 w-2/5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#FF2A55] to-[#FACC15]" />
+                <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-purple-100">
+                  <div className="loading-bar-fast absolute inset-y-0 left-0 w-2/5 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#FF2A55] to-[#FACC15]" />
                 </div>
               )}
             </form>
@@ -493,12 +493,12 @@ export default function DashboardPage() {
               </div>
             )}
             {aiReply && (
-              <pre className="mt-4 whitespace-pre-wrap rounded-xl bg-[#F4F4F5] border border-zinc-300 p-4 text-xs text-[#111113] leading-relaxed">
+              <pre className="mt-4 whitespace-pre-wrap rounded-xl bg-[#F5F3FF] border border-purple-200 p-4 text-xs text-[#1E0A5E] leading-relaxed">
                 {aiReply}
               </pre>
             )}
             {localHistory.length > 0 && (
-              <div className="mt-5 pt-4 border-t border-zinc-200 space-y-2">
+              <div className="mt-5 pt-4 border-t border-purple-100 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-[#6B7280]">
                     Recent chats saved privately on your device ({localHistory.length})
@@ -515,9 +515,9 @@ export default function DashboardPage() {
                 </div>
                 <div className="max-h-36 overflow-y-auto space-y-1.5 pr-1">
                   {localHistory.slice(0, 5).map((item) => (
-                    <div key={item.id} className="rounded-xl bg-[#F8F6FF] border border-zinc-200 px-3 py-2 text-xs">
+                    <div key={item.id} className="rounded-xl bg-[#F8F6FF] border border-purple-100 px-3 py-2 text-xs">
                       <div className="text-[#6B7280] truncate">You: {item.prompt}</div>
-                      <div className="text-[#111113] font-medium truncate">AI: {item.reply}</div>
+                      <div className="text-[#1E0A5E] font-medium truncate">AI: {item.reply}</div>
                     </div>
                   ))}
                 </div>
@@ -536,7 +536,7 @@ export default function DashboardPage() {
                 <UserPlus className="w-4 h-4" />
               </span>
               <div>
-                <h2 className="text-lg font-bold text-[#111113]">Add New Lead (CRM)</h2>
+                <h2 className="text-lg font-bold text-[#1E0A5E]">Add New Lead (CRM)</h2>
                 <p className="text-xs text-[#6B7280]">Save potential customers so AI can follow up.</p>
               </div>
             </div>
@@ -549,7 +549,7 @@ export default function DashboardPage() {
                   placeholder="Rahul"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full rounded-xl bg-emerald-50/50 border border-emerald-200 px-3.5 py-2.5 text-sm text-[#111113] placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                  className="w-full rounded-xl bg-emerald-50/50 border border-emerald-200 px-3.5 py-2.5 text-sm text-[#1E0A5E] placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                 />
               </div>
               <div>
@@ -559,7 +559,7 @@ export default function DashboardPage() {
                   placeholder="Sharma"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  className="w-full rounded-xl bg-emerald-50/50 border border-emerald-200 px-3.5 py-2.5 text-sm text-[#111113] placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                  className="w-full rounded-xl bg-emerald-50/50 border border-emerald-200 px-3.5 py-2.5 text-sm text-[#1E0A5E] placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                 />
               </div>
               <div>
@@ -570,7 +570,7 @@ export default function DashboardPage() {
                   placeholder="client@company.com"
                   value={leadEmail}
                   onChange={(e) => setLeadEmail(e.target.value)}
-                  className="w-full rounded-xl bg-emerald-50/50 border border-emerald-200 px-3.5 py-2.5 text-sm text-[#111113] placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                  className="w-full rounded-xl bg-emerald-50/50 border border-emerald-200 px-3.5 py-2.5 text-sm text-[#1E0A5E] placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                 />
               </div>
               <div>
@@ -579,7 +579,7 @@ export default function DashboardPage() {
                   placeholder="Apex Clinic"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="w-full rounded-xl bg-emerald-50/50 border border-emerald-200 px-3.5 py-2.5 text-sm text-[#111113] placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+                  className="w-full rounded-xl bg-emerald-50/50 border border-emerald-200 px-3.5 py-2.5 text-sm text-[#1E0A5E] placeholder:text-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                 />
               </div>
               <button
@@ -606,10 +606,10 @@ export default function DashboardPage() {
                   leads.map((lead) => (
                     <div
                       key={lead.id}
-                      className="flex items-center justify-between rounded-xl bg-[#F8F6FF] border border-zinc-200 px-3.5 py-2.5 text-sm"
+                      className="flex items-center justify-between rounded-xl bg-[#F8F6FF] border border-purple-100 px-3.5 py-2.5 text-sm"
                     >
                       <div className="min-w-0">
-                        <div className="font-semibold text-[#111113] truncate">
+                        <div className="font-semibold text-[#1E0A5E] truncate">
                           {lead.first_name} {lead.last_name}
                         </div>
                         <div className="text-xs text-[#6B7280] truncate">{lead.email}</div>
@@ -642,12 +642,12 @@ export default function DashboardPage() {
         {/* Clean, Friendly 20 AI Agents Grid (Click any card to select in "Ask AI"!) */}
         <section
           id="team"
-          className="rounded-3xl bg-white border border-zinc-300 p-6 shadow-md scroll-mt-24"
+          className="rounded-3xl bg-white border border-purple-200 p-6 shadow-md scroll-mt-24"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
             <div>
-              <h2 className="text-xl font-bold text-[#111113] inline-flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#D4AF37]" />
+              <h2 className="text-xl font-bold text-[#1E0A5E] inline-flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#7C3AED]" />
                 Your 20 AI Agents ({agents.length})
               </h2>
               <p className="text-xs text-[#6B7280] mt-0.5">
@@ -672,8 +672,8 @@ export default function DashboardPage() {
                   }}
                   className={`text-left relative overflow-hidden rounded-2xl border px-4 py-3.5 transition-all hover:-translate-y-0.5 hover:shadow-md ${
                     isSelected
-                      ? "bg-[#F4F4F5] border-[#D4AF37] ring-2 ring-purple-200"
-                      : "bg-[#FCFBFF] border-zinc-200 hover:border-purple-300"
+                      ? "bg-[#F5F3FF] border-[#7C3AED] ring-2 ring-purple-200"
+                      : "bg-[#FCFBFF] border-purple-100 hover:border-purple-300"
                   }`}
                 >
                   <span
@@ -682,7 +682,7 @@ export default function DashboardPage() {
                     aria-hidden="true"
                   />
                   <div className="flex items-center justify-between gap-2 pt-0.5">
-                    <span className="font-bold text-sm text-[#111113] truncate">
+                    <span className="font-bold text-sm text-[#1E0A5E] truncate">
                       {agent.name}
                     </span>
                     <span className="agent-live-dot h-2 w-2 rounded-full bg-[#FF2A55] shrink-0" />
@@ -692,7 +692,7 @@ export default function DashboardPage() {
                     <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${meta.tone}`}>
                       {meta.badge}
                     </span>
-                    <span className="text-[11px] font-semibold text-[#9A7418]">
+                    <span className="text-[11px] font-semibold text-[#6D28D9]">
                       Use →
                     </span>
                   </div>

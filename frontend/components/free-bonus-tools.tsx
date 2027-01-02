@@ -218,23 +218,23 @@ export function FreeBonusTools() {
   }
 
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-white border border-zinc-300 p-6 space-y-5 shadow-md">
+    <section className="relative overflow-hidden rounded-3xl bg-white border border-purple-200 p-6 space-y-5 shadow-md">
       <span className="agent-signal-rail" aria-hidden="true" />
       {(pdfBusy || waBusy || briefBusy || remBusy) && (
-        <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-zinc-100" role="status" aria-live="polite">
-          <div className="loading-bar-fast absolute inset-y-0 left-0 w-2/5 rounded-full bg-gradient-to-r from-[#D4AF37] via-[#FF2A55] to-[#FACC15]" />
+        <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-purple-100" role="status" aria-live="polite">
+          <div className="loading-bar-fast absolute inset-y-0 left-0 w-2/5 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#FF2A55] to-[#FACC15]" />
         </div>
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="text-[11px] uppercase tracking-wider font-bold text-[#9A7418]">
+          <span className="text-[11px] uppercase tracking-wider font-bold text-[#6D28D9]">
             Included Free • $0 Extra API Cost
           </span>
-          <h2 className="text-xl font-bold text-[#111113] mt-0.5">Free Bonus Growth Tools (4)</h2>
+          <h2 className="text-xl font-bold text-[#1E0A5E] mt-0.5">Free Bonus Growth Tools (4)</h2>
         </div>
         <Link
           href="/settings#email-auto"
-          className="px-4 py-1.5 rounded-full bg-zinc-100 border border-zinc-300 text-[#18181B] text-xs font-bold hover:bg-zinc-100 transition"
+          className="px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-[#5B21B6] text-xs font-bold hover:bg-purple-100 transition"
         >
           Auto-Message Settings →
         </Link>
@@ -266,14 +266,14 @@ export function FreeBonusTools() {
               placeholder="Client name"
               value={remName}
               onChange={(e) => setRemName(e.target.value)}
-              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#111113]"
+              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#1E0A5E]"
             />
             <input
               type="email"
               placeholder="Client email"
               value={remEmail}
               onChange={(e) => setRemEmail(e.target.value)}
-              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#111113]"
+              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#1E0A5E]"
             />
             <select
               value={remPlan}
@@ -282,7 +282,7 @@ export function FreeBonusTools() {
                 setRemPlan(next)
                 setRemAmount(String(PLAN_LABELS[next].promoUsd))
               }}
-              className="rounded-xl bg-white border border-rose-200 px-2.5 py-2 text-xs font-medium text-[#111113]"
+              className="rounded-xl bg-white border border-rose-200 px-2.5 py-2 text-xs font-medium text-[#1E0A5E]"
             >
               {(Object.keys(PLAN_LABELS) as PlanId[]).map((k) => (
                 <option key={k} value={k}>
@@ -297,7 +297,7 @@ export function FreeBonusTools() {
               placeholder="Amount USD"
               value={remAmount}
               onChange={(e) => setRemAmount(e.target.value)}
-              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#111113]"
+              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#1E0A5E]"
             />
             <div>
               <label className="block text-[10px] font-bold text-rose-900 mb-0.5">Payment Due Date</label>
@@ -305,7 +305,7 @@ export function FreeBonusTools() {
                 type="date"
                 value={remDueDate}
                 onChange={(e) => setRemDueDate(e.target.value)}
-                className="w-full rounded-xl bg-white border border-rose-200 px-3 py-1.5 text-xs text-[#111113]"
+                className="w-full rounded-xl bg-white border border-rose-200 px-3 py-1.5 text-xs text-[#1E0A5E]"
               />
             </div>
             <div>
@@ -313,7 +313,7 @@ export function FreeBonusTools() {
               <select
                 value={remType}
                 onChange={(e) => setRemType(e.target.value as "payment_due" | "welcome" | "followup" | "receipt")}
-                className="w-full rounded-xl bg-white border border-rose-200 px-2.5 py-1.5 text-xs font-medium text-[#111113]"
+                className="w-full rounded-xl bg-white border border-rose-200 px-2.5 py-1.5 text-xs font-medium text-[#1E0A5E]"
               >
                 <option value="payment_due">Payment Due Reminder</option>
                 <option value="welcome">Welcome Auto-Message</option>
@@ -327,13 +327,13 @@ export function FreeBonusTools() {
               placeholder="Client WhatsApp (optional, +91...)"
               value={remPhone}
               onChange={(e) => setRemPhone(e.target.value)}
-              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#111113]"
+              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#1E0A5E]"
             />
             <input
               placeholder="Extra note / UPI / PayPal link"
               value={remNote}
               onChange={(e) => setRemNote(e.target.value)}
-              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#111113]"
+              className="rounded-xl bg-white border border-rose-200 px-3 py-2 text-xs text-[#1E0A5E]"
             />
           </div>
           <div className="grid grid-cols-2 gap-2 pt-1">
@@ -356,14 +356,14 @@ export function FreeBonusTools() {
           </div>
           {remPreview && (
             <div className="space-y-2 pt-1">
-              <div className="rounded-xl bg-white border border-rose-200 p-2.5 text-[11px] text-[#111113] whitespace-pre-wrap max-h-32 overflow-y-auto">
+              <div className="rounded-xl bg-white border border-rose-200 p-2.5 text-[11px] text-[#1E0A5E] whitespace-pre-wrap max-h-32 overflow-y-auto">
                 <strong className="block mb-1">{remPreview.subject}</strong>
                 {remPreview.body}
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <a
                   href={remPreview.mailto_url}
-                  className="py-1.5 rounded-xl bg-[#9A7418] text-white text-[11px] font-bold text-center hover:bg-[#18181B]"
+                  className="py-1.5 rounded-xl bg-[#6D28D9] text-white text-[11px] font-bold text-center hover:bg-[#5B21B6]"
                 >
                   Open Gmail Draft →
                 </a>
@@ -381,8 +381,8 @@ export function FreeBonusTools() {
         </div>
 
         {/* 2. Auto Proposal PDF Builder */}
-        <form onSubmit={handleDownloadPdf} className="rounded-2xl bg-[#F8F6FF] border border-zinc-300 p-4 space-y-2.5 flex flex-col">
-          <h3 className="text-sm font-bold text-[#18181B]">2. Auto Proposal PDF</h3>
+        <form onSubmit={handleDownloadPdf} className="rounded-2xl bg-[#F8F6FF] border border-purple-200 p-4 space-y-2.5 flex flex-col">
+          <h3 className="text-sm font-bold text-[#4C1D95]">2. Auto Proposal PDF</h3>
           <p className="text-[11px] text-[#6B7280]">Instant USD PDF + Gmail send.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input
@@ -390,14 +390,14 @@ export function FreeBonusTools() {
               placeholder="Client name"
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
-              className="rounded-xl bg-white border border-zinc-300 px-3 py-2 text-xs text-[#111113]"
+              className="rounded-xl bg-white border border-purple-200 px-3 py-2 text-xs text-[#1E0A5E]"
             />
             <input
               required
               placeholder="Company name"
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
-              className="rounded-xl bg-white border border-zinc-300 px-3 py-2 text-xs text-[#111113]"
+              className="rounded-xl bg-white border border-purple-200 px-3 py-2 text-xs text-[#1E0A5E]"
             />
           </div>
           <input
@@ -405,19 +405,19 @@ export function FreeBonusTools() {
             placeholder="Client email (for Gmail send)"
             value={clientEmail}
             onChange={(e) => setClientEmail(e.target.value)}
-            className="w-full rounded-xl bg-white border border-zinc-300 px-3 py-2 text-xs text-[#111113]"
+            className="w-full rounded-xl bg-white border border-purple-200 px-3 py-2 text-xs text-[#1E0A5E]"
           />
           <input
             placeholder="Website URL (optional)"
             value={websiteUrl}
             onChange={(e) => setWebsiteUrl(e.target.value)}
-            className="w-full rounded-xl bg-white border border-zinc-300 px-3 py-2 text-xs text-[#111113]"
+            className="w-full rounded-xl bg-white border border-purple-200 px-3 py-2 text-xs text-[#1E0A5E]"
           />
           <div className="grid grid-cols-2 gap-2">
             <select
               value={planId}
               onChange={(e) => setPlanId(e.target.value as PlanId)}
-              className="rounded-xl bg-white border border-zinc-300 px-2.5 py-2 text-xs font-medium text-[#111113]"
+              className="rounded-xl bg-white border border-purple-200 px-2.5 py-2 text-xs font-medium text-[#1E0A5E]"
             >
               {(Object.keys(PLAN_LABELS) as PlanId[]).map((k) => (
                 <option key={k} value={k}>
@@ -428,7 +428,7 @@ export function FreeBonusTools() {
             <select
               value={cycle}
               onChange={(e) => setCycle(e.target.value as "monthly" | "annual")}
-              className="rounded-xl bg-white border border-zinc-300 px-2.5 py-2 text-xs font-medium text-[#111113]"
+              className="rounded-xl bg-white border border-purple-200 px-2.5 py-2 text-xs font-medium text-[#1E0A5E]"
             >
               <option value="monthly">Monthly (20% off)</option>
               <option value="annual">Annual USD</option>
@@ -438,7 +438,7 @@ export function FreeBonusTools() {
             <button
               type="submit"
               disabled={pdfBusy}
-              className="py-2 rounded-xl bg-[#9A7418] text-white text-xs font-bold hover:bg-[#18181B] disabled:opacity-50"
+              className="py-2 rounded-xl bg-[#6D28D9] text-white text-xs font-bold hover:bg-[#5B21B6] disabled:opacity-50"
             >
               {pdfBusy ? "..." : "Download PDF"}
             </button>
@@ -446,7 +446,7 @@ export function FreeBonusTools() {
               type="button"
               disabled={pdfBusy}
               onClick={handleEmailProposal}
-              className="py-2 rounded-xl bg-white border border-zinc-300 text-[#18181B] text-xs font-bold hover:bg-zinc-100 disabled:opacity-50"
+              className="py-2 rounded-xl bg-white border border-purple-200 text-[#4C1D95] text-xs font-bold hover:bg-purple-50 disabled:opacity-50"
             >
               Email via Gmail
             </button>
@@ -462,14 +462,14 @@ export function FreeBonusTools() {
             placeholder="Client name"
             value={waClient}
             onChange={(e) => setWaClient(e.target.value)}
-            className="w-full rounded-xl bg-white border border-emerald-200 px-3 py-2 text-xs text-[#111113]"
+            className="w-full rounded-xl bg-white border border-emerald-200 px-3 py-2 text-xs text-[#1E0A5E]"
           />
           <input
             required
             placeholder="WhatsApp with country code (+1...)"
             value={waPhone}
             onChange={(e) => setWaPhone(e.target.value)}
-            className="w-full rounded-xl bg-white border border-emerald-200 px-3 py-2 text-xs text-[#111113]"
+            className="w-full rounded-xl bg-white border border-emerald-200 px-3 py-2 text-xs text-[#1E0A5E]"
           />
           <button
             type="submit"
@@ -480,7 +480,7 @@ export function FreeBonusTools() {
           </button>
           {waUrl && (
             <div className="space-y-2 pt-1 mt-auto">
-              <div className="rounded-xl bg-white border border-emerald-200 p-2.5 text-[11px] text-[#111113] whitespace-pre-wrap max-h-28 overflow-y-auto">
+              <div className="rounded-xl bg-white border border-emerald-200 p-2.5 text-[11px] text-[#1E0A5E] whitespace-pre-wrap max-h-28 overflow-y-auto">
                 {waMsg}
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -507,7 +507,7 @@ export function FreeBonusTools() {
         <div className="rounded-2xl bg-amber-50/75 border border-amber-200 p-4 space-y-2.5 flex flex-col">
           <h3 className="text-sm font-bold text-amber-900">4. Daily Morning Brief</h3>
           <p className="text-[11px] text-amber-800/80">Live summary emailed via your Gmail.</p>
-          <pre className="flex-1 rounded-xl bg-white border border-amber-200 p-3 text-[11px] text-[#111113] whitespace-pre-wrap overflow-x-auto min-h-[120px] leading-relaxed">
+          <pre className="flex-1 rounded-xl bg-white border border-amber-200 p-3 text-[11px] text-[#1E0A5E] whitespace-pre-wrap overflow-x-auto min-h-[120px] leading-relaxed">
             {briefText || "Loading today's live workspace snapshot..."}
           </pre>
           <button

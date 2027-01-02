@@ -54,7 +54,7 @@ export function PwaRegister() {
       <button
         type="button"
         onClick={handleInstall}
-        className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:brightness-110 shrink-0"
+        className="px-3 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-semibold hover:bg-purple-500 shrink-0"
       >
         Install
       </button>

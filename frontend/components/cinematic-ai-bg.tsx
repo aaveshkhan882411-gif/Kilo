@@ -31,11 +31,11 @@ const NODE_DEFS: AgentNode[] = [
 ]
 
 const CHATTER_EVENTS = [
-  { from: "AI Lead Intel", to: "AI Sales", msg: "High-intent lead scored 96/100", color: "text-amber-300" },
-  { from: "AI Sales", to: "AI Email", msg: "Sending personalized USD pitch", color: "text-amber-200" },
+  { from: "AI Lead Intel", to: "AI Sales", msg: "High-intent lead scored 96/100", color: "text-cyan-300" },
+  { from: "AI Sales", to: "AI Email", msg: "Sending personalized USD pitch", color: "text-purple-300" },
   { from: "AI WhatsApp", to: "AI Calendar", msg: "Demo booked for tomorrow 11:00", color: "text-emerald-300" },
   { from: "AI Workflow", to: "AI CRM", msg: "Updated pipeline: +$1,999 deal", color: "text-pink-300" },
-  { from: "AI CEO", to: "Orchestrator", msg: "All 20 agents synchronized", color: "text-amber-200" },
+  { from: "AI CEO", to: "Orchestrator", msg: "All 20 agents synchronized", color: "text-cyan-200" },
 ]
 
 const STAGES = [

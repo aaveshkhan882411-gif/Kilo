@@ -88,13 +88,7 @@ export function smartLocalIntent(raw: string): {
   }
 }
 
-export function VoiceCommandAgent({
-  compact = false,
-  dark = false,
-}: {
-  compact?: boolean
-  dark?: boolean
-} = {}) {
+export function VoiceCommandAgent() {
   const [input, setInput] = useState("")
   const [busy, setBusy] = useState(false)
   const [listening, setListening] = useState(false)
@@ -192,135 +186,65 @@ export function VoiceCommandAgent({
 
   return (
     <div className="w-full text-left">
-      <form onSubmit={handleSubmit} className={compact ? "flex flex-col gap-2" : "flex items-center gap-2"}>
-        {!compact && (
-          <button
-            type="button"
-            onClick={toggleVoice}
-            aria-label={listening ? "Stop voice" : "Speak to RevPilot"}
-            className={`p-2.5 rounded-xl border transition shrink-0 ${
-              listening
-                ? "bg-red-500 text-white border-red-500"
-                : "bg-cyan-50 text-[#0369A1] border-cyan-200 hover:bg-cyan-100"
-            }`}
-          >
-            {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-          </button>
-        )}
+      <form onSubmit={handleSubmit} className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={toggleVoice}
+          aria-label={listening ? "Stop voice" : "Speak to RevPilot"}
+          className={`p-2.5 rounded-xl border transition shrink-0 ${
+            listening
+              ? "bg-red-500 text-white border-red-500"
+              : "bg-cyan-50 text-[#0369A1] border-cyan-200 hover:bg-cyan-100"
+          }`}
+        >
+          {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+        </button>
 
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={500}
           placeholder={listening ? "Listening..." : "Ask RevPilot anything..."}
-          className={
-            compact
-              ? `w-full rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none border ${
-                  dark
-                    ? "bg-white/[0.06] border-white/15 text-white placeholder:text-slate-400 focus:border-amber-300/60"
-                    : "bg-white border-slate-200 text-[#0F172A] placeholder:text-slate-500 focus:border-sky-400"
-                }`
-              : "flex-1 min-w-0 bg-transparent px-2 py-2 text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none"
-          }
+          className="flex-1 min-w-0 bg-transparent px-2 py-2 text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none"
         />
 
-        {compact ? (
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={toggleVoice}
-                aria-label={listening ? "Stop voice" : "Speak to RevPilot"}
-                className={`p-2 rounded-xl border transition shrink-0 ${
-                  listening
-                    ? "bg-red-500 text-white border-red-500"
-                    : dark
-                    ? "bg-white/10 text-purple-200 border-white/15 hover:bg-white/20"
-                    : "bg-slate-100 text-[#0F172A] border-slate-200 hover:bg-slate-200"
-                }`}
-              >
-                {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const next = !speakReplies
-                  setSpeakReplies(next)
-                  if (!next) {
-                    stopStudioVoice()
-                    setSpeaking(false)
-                  }
-                }}
-                aria-label="Toggle studio voice replies"
-                title={speaking ? "Speaking (Studio Neural Voice)" : speakReplies ? "Studio Voice On" : "Studio Voice Off"}
-                className={`p-2 rounded-xl border shrink-0 transition ${
-                  dark
-                    ? "border-white/15 bg-white/10 text-slate-200 hover:text-purple-200"
-                    : "border-slate-200 bg-slate-100 text-slate-600 hover:text-sky-700"
-                }`}
-              >
-                {speakReplies ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-              </button>
-            </div>
-            <button
-              type="submit"
-              disabled={busy || !input.trim()}
-              aria-label="Send"
-              className={`px-4 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-60 shrink-0 ${
-                dark
-                  ? "bg-gradient-to-r from-[#7C3AED] to-[#C026D3] text-white hover:brightness-110"
-                  : "bg-[#0F172A] text-white hover:bg-[#1E293B]"
-              }`}
-            >
-              <Send className="w-3 h-3" />
-              <span>{busy ? "..." : "Ask"}</span>
-            </button>
-          </div>
-        ) : (
-          <>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !speakReplies
-                setSpeakReplies(next)
-                if (!next) {
-                  stopStudioVoice()
-                  setSpeaking(false)
-                }
-              }}
-              aria-label="Toggle studio voice replies"
-              title={speaking ? "Speaking (Studio Neural Voice)" : speakReplies ? "Studio Voice On" : "Studio Voice Off"}
-              className={`p-2 rounded-xl shrink-0 transition ${
-                speaking ? "text-[#0284C7] bg-cyan-50" : "text-[#6B7280] hover:text-[#0284C7]"
-              }`}
-            >
-              {speakReplies ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-            </button>
+        <button
+          type="button"
+          onClick={() => {
+            const next = !speakReplies
+            setSpeakReplies(next)
+            if (!next) {
+              stopStudioVoice()
+              setSpeaking(false)
+            }
+          }}
+          aria-label="Toggle studio voice replies"
+          title={speaking ? "Speaking (Studio Neural Voice)" : speakReplies ? "Studio Voice On" : "Studio Voice Off"}
+          className={`p-2 rounded-xl shrink-0 transition ${
+            speaking ? "text-[#0284C7] bg-cyan-50" : "text-[#6B7280] hover:text-[#0284C7]"
+          }`}
+        >
+          {speakReplies ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+        </button>
 
-            <button
-              type="submit"
-              disabled={busy || !input.trim()}
-              aria-label="Send"
-              className="px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] hover:brightness-105 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-75 disabled:saturate-50 shrink-0"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>{busy ? "..." : "Ask"}</span>
-            </button>
-          </>
-        )}
+        <button
+          type="submit"
+          disabled={busy || !input.trim()}
+          aria-label="Send"
+          className="px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] hover:brightness-105 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-75 disabled:saturate-50 shrink-0"
+        >
+          <Send className="w-3.5 h-3.5" />
+          <span>{busy ? "..." : "Ask"}</span>
+        </button>
       </form>
 
-      <div className={`flex flex-wrap gap-1.5 pt-2.5 border-t mt-2 ${dark ? "border-white/10" : "border-cyan-100"} ${compact ? "" : "px-1"}`}>
+      <div className="flex flex-wrap gap-1.5 px-1 pt-2.5 border-t border-cyan-100 mt-2">
         {QUICK_PROMPTS.map((q) => (
           <button
             key={q}
             type="button"
             onClick={() => sendCommand(q)}
-            className={`text-[11px] px-2.5 py-1 rounded-full font-medium transition ${
-              dark
-                ? "bg-white/[0.08] text-slate-200 hover:bg-white/15 border border-white/10"
-                : "bg-cyan-50 text-[#0369A1] hover:bg-cyan-100"
-            }`}
+            className="text-[11px] px-3 py-1 rounded-full bg-cyan-50 text-[#0369A1] hover:bg-cyan-100 font-medium transition"
           >
             {q}
           </button>
@@ -328,20 +252,12 @@ export function VoiceCommandAgent({
       </div>
 
       {lastReply && (
-        <div
-          className={`mt-3 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm ${
-            dark
-              ? "bg-white/[0.07] border-white/15 text-slate-100"
-              : "bg-[#FAF5FF] border-[#DDD6FE] text-[#1E0A5E]"
-          }`}
-        >
+        <div className="mt-3 rounded-xl bg-[#FAF5FF] border border-[#DDD6FE] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E0A5E]">
           <p>{lastReply.text}</p>
           {lastReply.actionUrl && lastReply.actionLabel && (
             <Link
               href={lastReply.actionUrl}
-              className={`inline-block mt-1.5 text-xs font-bold hover:underline ${
-                dark ? "text-purple-300" : "text-[#0284C7]"
-              }`}
+              className="inline-block mt-1.5 text-xs font-bold text-[#0284C7] hover:underline"
             >
               {lastReply.actionLabel} →
             </Link>

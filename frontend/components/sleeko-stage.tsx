@@ -64,7 +64,7 @@ function OrbitingPhones() {
       metric: "21 Voices",
       sub: "Browser + BYO Phone",
       icon: Mic,
-      accent: "from-[#09090B] to-[#27272A]",
+      accent: "from-[#0284C7] to-[#0EA5E9]",
     },
     {
       cls: "phone-orbit-2 hidden lg:flex right-5 top-10",
@@ -72,7 +72,7 @@ function OrbitingPhones() {
       metric: "Gmail OAuth",
       sub: "Your own account",
       icon: Mail,
-      accent: "from-[#27272A] to-[#D4AF37]",
+      accent: "from-[#0891B2] to-[#10B981]",
     },
     {
       cls: "phone-orbit-3 hidden lg:flex left-7 bottom-16",
@@ -80,7 +80,7 @@ function OrbitingPhones() {
       metric: "CRM + Follow-up",
       sub: "Demo preview",
       icon: TrendingUp,
-      accent: "from-[#7A5B10] to-[#F3DF9B]",
+      accent: "from-[#047857] to-[#34D399]",
     },
     {
       cls: "phone-orbit-4 hidden lg:flex right-7 bottom-16",
@@ -88,7 +88,7 @@ function OrbitingPhones() {
       metric: "USD Pipeline",
       sub: "Demo preview",
       icon: BarChart3,
-      accent: "from-[#18181B] to-[#F59E0B]",
+      accent: "from-[#0369A1] to-[#F59E0B]",
     },
   ]
 
@@ -106,7 +106,7 @@ function OrbitingPhones() {
         return (
           <div
             key={p.title}
-            className={`${p.cls} pointer-events-none absolute z-0 w-[138px] flex-col rounded-[22px] bg-[#111113] p-2 text-left text-white shadow-[0_24px_56px_rgba(3,8,18,0.48)] border border-zinc-300/35`}
+            className={`${p.cls} pointer-events-none absolute z-0 w-[138px] flex-col rounded-[22px] bg-[#061426] p-2 text-left text-white shadow-[0_24px_56px_rgba(3,8,18,0.48)] border border-cyan-300/35`}
             aria-hidden="true"
           >
             <div className="mx-auto mb-1.5 h-1 w-8 rounded-full bg-white/25" />
@@ -118,13 +118,13 @@ function OrbitingPhones() {
                 <span className="inline-flex h-1.5 w-6 rounded-full bg-emerald-400/70" />
               </div>
               <div>
-                <div className="text-[10px] font-semibold text-amber-200">{p.title}</div>
+                <div className="text-[10px] font-semibold text-cyan-200">{p.title}</div>
                 <div className="text-xs font-bold text-white leading-tight mt-0.5">{p.metric}</div>
                 <div className="text-[9px] text-cyan-100/75 mt-0.5">{p.sub}</div>
               </div>
               <div className="space-y-1 pt-1">
                 <div className="h-1 w-full rounded-full bg-white/15 overflow-hidden">
-                  <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[#F3DF9B] via-[#F3DF9B] to-[#FDE047]" />
+                  <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-[#38BDF8] via-[#34D399] to-[#FDE047]" />
                 </div>
                 <div className="h-1 w-2/3 rounded-full bg-white/15" />
               </div>
@@ -361,7 +361,7 @@ export function SleekoStage() {
         {STAR_NODES.map((node, idx) => (
           <span
             key={idx}
-            className="star-node absolute rounded-full bg-[#F4F4F5] shadow-[0_0_14px_rgba(233,213,255,0.95)]"
+            className="star-node absolute rounded-full bg-[#F5F3FF] shadow-[0_0_14px_rgba(233,213,255,0.95)]"
             style={{
               left: node.left,
               top: node.top,
@@ -425,54 +425,54 @@ export function SleekoStage() {
                 <OrbitingPhones />
 
                 <div className="relative z-10 flex flex-col items-center max-w-2xl">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-zinc-300 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111113] mb-4 shadow-sm">
-                    <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-cyan-300/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0284C7] mb-4 shadow-sm">
+                    <Sparkles className="w-3.5 h-3.5 text-[#10B981]" />
                     <span>Autonomous AI Workforce</span>
                   </div>
 
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#111113] leading-[1.06] mb-4">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#061426] leading-[1.06] mb-4">
                     Run Everything With{" "}
-                    <span className="bg-gradient-to-r from-[#111113] via-[#D4AF37] to-[#F59E0B] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-[#0284C7] via-[#10B981] to-[#F59E0B] bg-clip-text text-transparent">
                       RevPilot
                     </span>
                   </h1>
 
                   {/* HIGHLIGHTED Hero Audience + Single Clear Primary CTA */}
-                  <p className="text-sm sm:text-[15px] font-semibold text-[#111113] max-w-xl mb-5 rounded-2xl bg-white/90 backdrop-blur-md border border-zinc-300 px-5 py-2.5 shadow-[0_10px_30px_rgba(14,165,233,0.16)] leading-relaxed">
-                    Built for <span className="text-[#7A5B10]">small businesses, clinics &amp; online stores</span> losing leads after hours —{" "}
-                    <span className="text-[#111113]">scan your site</span>, reply via your own Gmail, and automate follow-ups.
+                  <p className="text-sm sm:text-[15px] font-semibold text-[#061426] max-w-xl mb-5 rounded-2xl bg-white/90 backdrop-blur-md border border-cyan-300/80 px-5 py-2.5 shadow-[0_10px_30px_rgba(14,165,233,0.16)] leading-relaxed">
+                    Built for <span className="text-[#047857]">small businesses, clinics &amp; online stores</span> losing leads after hours —{" "}
+                    <span className="text-[#0284C7]">scan your site</span>, reply via your own Gmail, and automate follow-ups.
                   </p>
 
                   <div className="mb-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <Link
                       href="/analyze"
-                      className="btn-sheen px-7 py-3 rounded-full bg-gradient-to-r from-[#09090B] via-[#1C1917] to-[#292524] text-white text-sm font-bold shadow-[0_12px_30px_rgba(14,165,233,0.35)] hover:brightness-105 transition"
+                      className="btn-sheen px-7 py-3 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#10B981] text-white text-sm font-bold shadow-[0_12px_30px_rgba(14,165,233,0.35)] hover:brightness-105 transition"
                     >
                       Scan My Website Free →
                     </Link>
                     <a
                       href="#demo-video"
-                      className="text-xs font-bold text-[#18181B] hover:text-[#111113] underline underline-offset-4 transition"
+                      className="text-xs font-bold text-[#0369A1] hover:text-[#061426] underline underline-offset-4 transition"
                     >
                       Watch 46s Real Demo ↓
                     </a>
                   </div>
 
-                  <div className="w-full max-w-xl rounded-2xl bg-white/90 backdrop-blur-md border border-zinc-200 shadow-[0_16px_48px_rgba(14,165,233,0.16)] p-2">
+                  <div className="w-full max-w-xl rounded-2xl bg-white/90 backdrop-blur-md border border-cyan-200/80 shadow-[0_16px_48px_rgba(14,165,233,0.16)] p-2">
                     <VoiceCommandAgent />
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-[#18181B]">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-zinc-300 px-3 py-1">
-                      <Mail className="w-3 h-3 text-[#111113]" />
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-[#0369A1]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-cyan-200 px-3 py-1">
+                      <Mail className="w-3 h-3 text-[#0284C7]" />
                       Gmail OAuth Connected
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-emerald-200 px-3 py-1 text-[#5C440C]">
-                      <Zap className="w-3 h-3 text-[#D4AF37]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-emerald-200 px-3 py-1 text-[#065F46]">
+                      <Zap className="w-3 h-3 text-[#10B981]" />
                       10 Global Languages
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-zinc-300 px-3 py-1">
-                      <ShieldCheck className="w-3 h-3 text-[#111113]" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-cyan-200 px-3 py-1">
+                      <ShieldCheck className="w-3 h-3 text-[#0284C7]" />
                       Google 1-Click Sign-In
                     </span>
                   </div>
@@ -489,11 +489,11 @@ export function SleekoStage() {
                 transition={{ duration: 0.28, ease: "easeOut" }}
                 className="wireframe-grid flex-1 flex flex-col items-center justify-center px-6 pt-10 pb-4 sm:pb-24 text-center relative"
               >
-                <div className="text-4xl sm:text-6xl md:text-7xl font-bold text-[#111113] tracking-[0.22em] mb-6 select-none">
+                <div className="text-4xl sm:text-6xl md:text-7xl font-bold text-[#061426] tracking-[0.22em] mb-6 select-none">
                   Simple
                 </div>
-                <p className="text-base sm:text-lg font-medium text-[#111113] max-w-xl mb-6">
-                  Other agencies charge <span className="font-bold text-[#111113]">$1,500+/mo</span> for a single AI bot.
+                <p className="text-base sm:text-lg font-medium text-[#061426] max-w-xl mb-6">
+                  Other agencies charge <span className="font-bold text-[#0284C7]">$1,500+/mo</span> for a single AI bot.
                   RevPilot gives you <span className="font-bold">1–20 real agents</span> starting at <span className="font-bold text-emerald-700">$79.20/mo</span> (20% off first 2 mo).
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl w-full text-left">
@@ -504,10 +504,10 @@ export function SleekoStage() {
                   ].map((stat) => (
                     <div
                       key={stat.label}
-                      className="rounded-2xl bg-white/95 border border-zinc-300 p-4 shadow-[0_10px_28px_rgba(14,165,233,0.1)]"
+                      className="rounded-2xl bg-white/95 border border-cyan-200 p-4 shadow-[0_10px_28px_rgba(14,165,233,0.1)]"
                     >
-                      <div className="text-[11px] uppercase tracking-wider text-[#111113] font-semibold">{stat.label}</div>
-                      <div className="text-xl font-bold text-[#111113] mt-1">{stat.value}</div>
+                      <div className="text-[11px] uppercase tracking-wider text-[#0284C7] font-semibold">{stat.label}</div>
+                      <div className="text-xl font-bold text-[#061426] mt-1">{stat.value}</div>
                       <div className="text-xs text-[#6B7280]">{stat.note}</div>
                     </div>
                   ))}
@@ -525,11 +525,11 @@ export function SleekoStage() {
                 className="mesh-pastel flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center px-6 sm:px-10 pt-10 pb-20"
               >
                 <div className="text-left space-y-4">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-zinc-100 text-[#18181B]">
-                    <Sparkles className="w-3 h-3 text-[#D4AF37]" />
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-100 text-[#0369A1]">
+                    <Sparkles className="w-3 h-3 text-[#10B981]" />
                     Live Split-Screen Workflow
                   </span>
-                  <h2 className="text-3xl sm:text-4xl font-bold text-[#111113] leading-tight">
+                  <h2 className="text-3xl sm:text-4xl font-bold text-[#061426] leading-tight">
                     One prompt launches your whole sales team.
                   </h2>
                   <p className="text-sm text-[#4B5563] leading-relaxed">
@@ -538,24 +538,24 @@ export function SleekoStage() {
                   <div className="flex flex-wrap gap-3 pt-2">
                     <Link
                       href="/dashboard"
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#09090B] to-[#27272A] text-white text-xs font-semibold hover:brightness-105 transition"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] text-white text-xs font-semibold hover:brightness-105 transition"
                     >
                       <span>Open Live Dashboard</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <Link
                       href="/analyze"
-                      className="px-5 py-2.5 rounded-full bg-white text-[#111113] border border-zinc-300 text-xs font-semibold hover:bg-zinc-100 transition"
+                      className="px-5 py-2.5 rounded-full bg-white text-[#061426] border border-cyan-200 text-xs font-semibold hover:bg-cyan-50 transition"
                     >
                       Scan a Website
                     </Link>
                   </div>
                 </div>
 
-                <div className="float-slow rounded-3xl bg-white border border-zinc-200 shadow-[0_22px_58px_rgba(3,8,18,0.16)] p-5 max-w-sm mx-auto w-full text-left">
+                <div className="float-slow rounded-3xl bg-white border border-cyan-200/80 shadow-[0_22px_58px_rgba(3,8,18,0.16)] p-5 max-w-sm mx-auto w-full text-left">
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-gray-100">
                     <span className="text-sm font-bold text-[#111827]">Live Agent Run</span>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full badge-shimmer text-[#5C440C] border border-emerald-200/80">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full badge-shimmer text-[#065F46] border border-emerald-200/80">
                       <Zap className="w-3 h-3" />
                       Active
                     </span>
@@ -570,8 +570,8 @@ export function SleekoStage() {
                     ].map((row) => (
                       <div key={row.k} className="flex justify-between py-1 border-b border-gray-50 last:border-b-0">
                         <span className="text-gray-500">{row.k}</span>
-                        <span className={`font-semibold inline-flex items-center gap-1 ${row.accent ? "text-[#111113]" : "text-[#111827]"}`}>
-                          {row.accent && <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" />}
+                        <span className={`font-semibold inline-flex items-center gap-1 ${row.accent ? "text-[#0284C7]" : "text-[#111827]"}`}>
+                          {row.accent && <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />}
                           {row.v}
                         </span>
                       </div>
@@ -586,7 +586,7 @@ export function SleekoStage() {
                     </Link>
                     <Link
                       href="/billing"
-                      className="py-2 rounded-full bg-gradient-to-r from-[#09090B] to-[#27272A] text-white text-xs font-semibold text-center hover:brightness-105 transition"
+                      className="py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] text-white text-xs font-semibold text-center hover:brightness-105 transition"
                     >
                       Hire Team
                     </Link>
@@ -607,7 +607,7 @@ export function SleekoStage() {
                 <div className="spin-slow mb-6 drop-shadow-[0_12px_28px_rgba(30,10,94,0.22)]">
                   <GrowthLogo size={84} showText={false} />
                 </div>
-                <h2 className="text-3xl sm:text-5xl font-bold text-[#111113] tracking-tight mb-3">
+                <h2 className="text-3xl sm:text-5xl font-bold text-[#061426] tracking-tight mb-3">
                   Ready to deploy RevPilot?
                 </h2>
                 <p className="text-sm sm:text-base text-[#1F2937] max-w-md mb-7">
@@ -619,7 +619,7 @@ export function SleekoStage() {
                   </div>
                   <Link
                     href="/login"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-xl bg-gradient-to-r from-[#09090B] to-[#27272A] text-white text-sm font-semibold shadow-lg hover:brightness-105 transition"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#10B981] text-white text-sm font-semibold shadow-lg hover:brightness-105 transition"
                   >
                     <span>Continue with Login</span>
                     <ArrowRight className="w-4 h-4" />
@@ -644,7 +644,7 @@ export function SleekoStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28 }}
-                className="max-w-3xl rounded-2xl bg-[#111113]/90 backdrop-blur-md border border-amber-300/30 px-4 py-2 text-center shadow-[0_12px_36px_rgba(3,8,18,0.45)]"
+                className="max-w-3xl rounded-2xl bg-[#061426]/90 backdrop-blur-md border border-cyan-400/35 px-4 py-2 text-center shadow-[0_12px_36px_rgba(3,8,18,0.45)]"
               >
                 <p className="text-xs sm:text-[13px] font-medium leading-snug tracking-wide">
                   {captionWords.map((word, idx) => (
@@ -653,7 +653,7 @@ export function SleekoStage() {
                       className={`inline-block mr-1 font-semibold transition-colors duration-150 ${
                         idx <= wordIndex
                           ? "caption-word-active"
-                          : "text-zinc-300"
+                          : "text-cyan-100/80"
                       }`}
                     >
                       {word}
@@ -677,8 +677,8 @@ export function SleekoStage() {
                 onClick={() => selectTab(tab.id)}
                 className={`relative overflow-hidden h-12 rounded-[12px] text-xs sm:text-sm font-semibold transition-all ${
                   active
-                    ? "bg-[#111113] text-white shadow-[0_10px_28px_rgba(3,8,18,0.48)]"
-                    : "bg-white text-[#111113] shadow-[0_6px_20px_rgba(14,165,233,0.14)] hover:bg-zinc-100"
+                    ? "bg-[#061426] text-white shadow-[0_10px_28px_rgba(3,8,18,0.48)]"
+                    : "bg-white text-[#061426] shadow-[0_6px_20px_rgba(14,165,233,0.14)] hover:bg-cyan-50"
                 }`}
               >
                 {active && <span className="tab-beam" aria-hidden="true" />}
@@ -697,7 +697,7 @@ export function SleekoStage() {
               <span
                 key={i}
                 className={`w-[2px] rounded-full transition-colors duration-300 ${
-                  lit ? "bg-[#111113]" : "bg-[#111113]/25"
+                  lit ? "bg-[#0284C7]" : "bg-[#061426]/25"
                 }`}
                 style={{ height: i % 6 === 0 ? "13px" : "7px" }}
               />
@@ -705,7 +705,7 @@ export function SleekoStage() {
           })}
         </div>
 
-        <p className="hidden lg:block text-center text-[11px] font-semibold tracking-[0.18em] uppercase text-[#111113]/80 mt-3">
+        <p className="hidden lg:block text-center text-[11px] font-semibold tracking-[0.18em] uppercase text-[#061426]/80 mt-3">
           Scroll to preview each chapter ↓
         </p>
       </div>
