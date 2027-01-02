@@ -183,7 +183,7 @@ export default function BillingPage() {
             <div className="rounded-[24px] bg-gradient-to-br from-[#230B4E] via-[#14062E] to-[#080214] p-8 sm:p-10 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/20 border border-amber-300/50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-500/25 border border-purple-300/50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-purple-100">
                     <Crown className="w-3.5 h-3.5" />
                     Owner Account • No Payment Needed
                   </span>
@@ -195,7 +195,7 @@ export default function BillingPage() {
                   </p>
                 </div>
                 <div className="rounded-2xl bg-white/10 border border-white/15 px-6 py-4 text-center">
-                  <div className="text-xs uppercase tracking-wider text-amber-200">Owner Plan</div>
+                  <div className="text-xs uppercase tracking-wider text-purple-200">Owner Plan</div>
                   <div className="text-4xl font-extrabold text-white mt-0.5">$0</div>
                   <div className="text-[11px] text-zinc-200">Lifetime Unlocked</div>
                 </div>
@@ -254,7 +254,7 @@ export default function BillingPage() {
                 <h1 className="text-4xl font-bold">{t.billingTitle}</h1>
                 <p className="text-sm text-gray-400 mt-1 max-w-2xl leading-relaxed">
                   Billed strictly in USD ($) per billing period — no surprise auto-charges. Eligible first purchases include our{" "}
-                  <Link href="/terms" className="text-amber-300 hover:underline whitespace-nowrap">
+                  <Link href="/terms" className="text-purple-200 hover:underline whitespace-nowrap">
                     7-day refund guarantee
                   </Link>
                   .
@@ -265,7 +265,7 @@ export default function BillingPage() {
                   type="button"
                   onClick={() => setCycle("monthly")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium ${
-                    cycle === "monthly" ? "bg-[#D4AF37] text-[#09090B] font-bold" : "text-gray-300"
+                    cycle === "monthly" ? "bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white font-bold" : "text-gray-300"
                   }`}
                 >
                   {t.monthly}
@@ -274,7 +274,7 @@ export default function BillingPage() {
                   type="button"
                   onClick={() => setCycle("annual")}
                   className={`px-4 py-2 rounded-lg text-sm font-medium ${
-                    cycle === "annual" ? "bg-[#D4AF37] text-[#09090B] font-bold" : "text-gray-300"
+                    cycle === "annual" ? "bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white font-bold" : "text-gray-300"
                   }`}
                 >
                   {t.annual}
@@ -313,7 +313,7 @@ export default function BillingPage() {
                   <div
                     key={plan.id}
                     className={`glass rounded-2xl p-6 flex flex-col gap-4 border ${
-                      isSmallBiz ? "border-emerald-400/45" : "border-amber-300/30"
+                      isSmallBiz ? "border-emerald-400/45" : "border-purple-400/35"
                     }`}
                   >
                     <div>
@@ -322,12 +322,12 @@ export default function BillingPage() {
                           className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
                             isSmallBiz
                               ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"
-                              : "bg-amber-400/15 text-zinc-200 border border-amber-300/35"
+                              : "bg-purple-500/20 text-purple-100 border border-purple-400/40"
                           }`}
                         >
                           {isSmallBiz ? "Small Business" : "Big Business"}
                         </span>
-                        <div className="text-[11px] uppercase tracking-wider text-amber-200 inline-flex items-center gap-1">
+                        <div className="text-[11px] uppercase tracking-wider text-purple-200 inline-flex items-center gap-1">
                           <Sparkles className="w-3 h-3" />
                           {plan.trial_days}-day refund window
                         </div>
@@ -367,7 +367,7 @@ export default function BillingPage() {
                         type="button"
                         disabled={busyPlan !== null}
                         onClick={() => handleCheckout(plan.id, "paypal")}
-                        className="w-full py-2.5 rounded-lg bg-[#D4AF37] text-[#09090B] text-xs font-bold hover:bg-[#E5C158] transition disabled:opacity-50 shadow-md"
+                        className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white text-xs font-bold hover:brightness-110 transition disabled:opacity-50 shadow-md"
                       >
                         {busyPlan === `${plan.id}-paypal` ? "Opening PayPal..." : "Pay with PayPal (USD) →"}
                       </button>

@@ -163,8 +163,8 @@ export function FloatingVoiceAgent() {
   return (
     <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[60]">
       {open ? (
-        <div className="w-[330px] sm:w-[360px] rounded-3xl bg-[#0B0B0D] border border-[#D4AF37]/35 shadow-[0_24px_70px_rgba(0,0,0,0.75)] overflow-hidden text-white flex flex-col">
-          <div className="flex items-center justify-between px-4 py-3 bg-[#141417] border-b border-white/10">
+        <div className="w-[330px] sm:w-[360px] rounded-3xl bg-[#0F0820] border border-purple-400/40 shadow-[0_24px_70px_rgba(15,3,40,0.65)] overflow-hidden text-white flex flex-col">
+          <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-[#5B21B6] to-[#9333EA]">
             <div className="flex items-center gap-2">
               <Mic className="w-4 h-4 text-white" />
               <span className="text-sm font-bold">
@@ -209,8 +209,8 @@ export function FloatingVoiceAgent() {
                 key={i}
                 className={`rounded-2xl px-3.5 py-2.5 ${
                   m.role === "user"
-                    ? "bg-[#D4AF37] text-[#09090B] font-medium ml-8 text-right"
-                    : "bg-white/[0.08] text-zinc-100 mr-6"
+                    ? "bg-purple-600/40 text-white ml-8 text-right"
+                    : "bg-white/10 text-purple-50 mr-6"
                 }`}
               >
                 <p>{m.text}</p>
@@ -221,7 +221,7 @@ export function FloatingVoiceAgent() {
                       setOpen(false)
                       router.push(m.actionUrl!)
                     }}
-                    className="mt-1.5 inline-block font-bold text-[#F3DF9B] underline hover:text-white"
+                    className="mt-1.5 inline-block font-bold text-purple-200 underline hover:text-white"
                   >
                     {m.actionLabel} →
                   </button>
@@ -236,7 +236,7 @@ export function FloatingVoiceAgent() {
                 key={chip}
                 type="button"
                 onClick={() => send(chip)}
-                className="rounded-full bg-white/[0.08] hover:bg-[#D4AF37]/25 border border-white/15 px-2.5 py-1 text-[10px] font-medium text-zinc-200"
+                className="rounded-full bg-white/10 hover:bg-purple-600/40 border border-white/15 px-2.5 py-1 text-[10px] font-medium text-purple-100"
               >
                 {chip}
               </button>
@@ -249,7 +249,7 @@ export function FloatingVoiceAgent() {
               onClick={toggleMic}
               aria-label="Speak command"
               className={`p-2 rounded-full transition shrink-0 ${
-                listening ? "bg-red-500 text-white" : "bg-white/10 text-[#F3DF9B] hover:bg-white/20"
+                listening ? "bg-red-500 text-white" : "bg-cyan-500/30 text-cyan-50 hover:bg-cyan-500/50"
               }`}
             >
               {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -258,13 +258,13 @@ export function FloatingVoiceAgent() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={listening ? "Listening..." : "Speak or type command..."}
-              className="flex-1 bg-transparent px-2 text-xs text-white placeholder:text-zinc-400 focus:outline-none"
+              className="flex-1 bg-transparent px-2 text-xs text-white placeholder:text-cyan-200/55 focus:outline-none"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Send command"
-              className="p-2 rounded-full bg-[#D4AF37] hover:bg-[#E5C158] text-[#09090B] disabled:opacity-40 shrink-0"
+              className="p-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white disabled:opacity-40 shrink-0"
             >
               <Send className="w-3.5 h-3.5" />
             </button>
@@ -275,7 +275,7 @@ export function FloatingVoiceAgent() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open Voice AI"
-          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#0B0B0D] hover:bg-[#18181B] h-11 w-11 sm:h-auto sm:w-auto justify-center sm:px-4 sm:py-3 text-xs font-bold text-[#F3DF9B] shadow-[0_14px_38px_rgba(0,0,0,0.55)] border border-[#D4AF37]/50 hover:scale-105 transition"
+          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#10B981] h-11 w-11 sm:h-auto sm:w-auto justify-center sm:px-4 sm:py-3 text-xs font-bold text-white shadow-[0_14px_38px_rgba(14,165,233,0.48)] border border-cyan-200/35 hover:scale-105 transition"
         >
           <MessageSquare className="w-4 h-4 shrink-0" />
           <span className="hidden sm:inline">Voice AI</span>

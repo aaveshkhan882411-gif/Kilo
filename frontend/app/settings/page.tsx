@@ -354,7 +354,7 @@ export default function SettingsPage() {
                   onClick={() => setLang(item.code as LanguageCode)}
                   className={`px-3 py-2 rounded-lg text-sm border transition ${
                     lang === item.code
-                      ? "bg-[#D4AF37] text-[#09090B] border-purple-500 text-white"
+                      ? "bg-gradient-to-r from-[#6D28D9] to-[#9333EA] border-purple-400 text-white font-semibold"
                       : "bg-white/5 border-white/10 text-gray-300 hover:text-white"
                   }`}
                 >
@@ -482,7 +482,7 @@ export default function SettingsPage() {
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-amber-400/15 border border-amber-300/35 text-zinc-100 text-xs font-semibold hover:bg-zinc-1000/30"
+                className="px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-100 text-xs font-semibold hover:bg-purple-500/35"
               >
                 Send Test Email
               </button>
@@ -559,7 +559,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={savingAutoEmail}
-                className="px-5 py-2 rounded-lg bg-gradient-to-r from-[#9A7418] to-[#D4AF37] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50"
+                className="px-5 py-2 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:brightness-110 disabled:opacity-50"
               >
                 {savingAutoEmail ? "Saving..." : "Save Auto-Message Settings"}
               </button>
@@ -581,7 +581,7 @@ export default function SettingsPage() {
           </div>
 
           <form onSubmit={handleSaveVoice} className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="md:col-span-2 rounded-xl bg-zinc-1000/10 border border-amber-300/30 p-4 space-y-3">
+            <div className="md:col-span-2 rounded-xl bg-purple-500/10 border border-purple-400/30 p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="text-sm font-bold text-white">Studio Neural Voice (Edge TTS — $0 Unlimited)</h3>
@@ -630,7 +630,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={handleTestStudioVoice}
-                  className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#9A7418] to-[#D4AF37] text-white text-xs font-semibold hover:opacity-90 transition"
+                  className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:brightness-110 transition"
                 >
                   {testingVoice ? "Stop Preview" : "Test Studio Voice"}
                 </button>
@@ -693,7 +693,7 @@ export default function SettingsPage() {
             <div className="md:col-span-2 flex flex-wrap gap-3 pt-1">
               <button
                 type="submit"
-                className="px-5 py-2 rounded-lg bg-[#D4AF37] text-[#09090B] font-bold text-xs font-semibold hover:bg-zinc-1000 transition"
+                className="px-5 py-2 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:brightness-110 transition"
               >
                 Save Voice Setup
               </button>

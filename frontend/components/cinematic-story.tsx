@@ -78,7 +78,7 @@ const FAQS = [
 
 export function CinematicStory() {
   return (
-    <section className="below-fold-perf relative overflow-hidden bg-transparent px-5 py-16 sm:py-20">
+    <section className="below-fold-perf relative overflow-hidden bg-transparent px-5 py-16 sm:py-20 border-t border-purple-100/60">
       <div className="max-w-5xl mx-auto space-y-14 sm:space-y-20">
         {/* 4-Step Animated Cinematic Pipeline */}
         <div>
@@ -89,11 +89,11 @@ export function CinematicStory() {
             transition={{ duration: 0.3 }}
             className="text-center max-w-2xl mx-auto mb-12"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/10 border border-amber-300/30 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-amber-200 mb-3">
-              <Sparkles className="w-3 h-3 text-amber-300" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6D28D9] mb-3">
+              <Sparkles className="w-3 h-3" />
               How RevPilot Works
             </span>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#1E0A5E] tracking-tight">
               From one voice prompt to autonomous revenue.
             </h2>
           </motion.div>
@@ -113,16 +113,16 @@ export function CinematicStory() {
                 >
                   <span className="agent-signal-rail" style={{ animationDelay: `${idx * 0.5}s` }} aria-hidden="true" />
                   <div className="flex items-center justify-between pt-1">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.06] border border-amber-300/30 text-amber-200">
+                    <span className="agent-orb-icon inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#A855F7] text-white shadow-md">
                       <Icon className="w-5 h-5" />
                     </span>
-                    <span className="text-xs font-bold tracking-widest text-amber-200/75">
+                    <span className="text-xs font-bold tracking-widest text-purple-300">
                       {item.step}
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-white">{item.title}</h3>
                   <p className="text-xs text-slate-300 leading-relaxed flex-1">{item.desc}</p>
-                  <span className="inline-flex w-fit items-center rounded-full bg-amber-400/12 border border-amber-300/30 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200">
+                  <span className="inline-flex w-fit items-center rounded-full bg-cyan-500/15 border border-cyan-400/35 px-2.5 py-0.5 text-[10px] font-semibold text-cyan-200">
                     {item.badge}
                   </span>
                 </motion.div>
@@ -138,22 +138,22 @@ export function CinematicStory() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.3 }}
-          className="scroll-mt-24 rounded-3xl bg-[#111113] border border-white/15 p-5 sm:p-7 text-white shadow-[0_24px_64px_rgba(3,8,18,0.35)]"
+          className="scroll-mt-24 rounded-3xl bg-[#061426] border border-cyan-400/30 p-5 sm:p-7 text-white shadow-[0_24px_64px_rgba(3,8,18,0.35)]"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/12 border border-amber-300/30 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200 mb-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-200 mb-1.5">
                 Live Demo Walkthrough
               </span>
-              <h3 className="font-display text-lg sm:text-2xl font-bold text-white">
+              <h3 className="text-xl sm:text-2xl font-bold text-white">
                 See RevPilot Capture Global Leads in 24 Seconds
               </h3>
             </div>
-            <span className="font-mono-tech text-[10.5px] font-medium text-amber-200/85 uppercase tracking-wider">
-              3D Earth Sales Demo · Classic Noir &amp; Gold
+            <span className="text-[11px] font-medium text-cyan-200/85">
+              3D Earth Sales Demo · Self-hosted HD MP4
             </span>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-black shadow-2xl">
+          <div className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
             <video
               controls
               playsInline
@@ -173,30 +173,29 @@ export function CinematicStory() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.34 }}
-          className="backend-cine-bg rounded-3xl p-7 sm:p-10 text-white shadow-[0_28px_80px_rgba(0,0,0,0.55)] border border-white/10"
-          style={{ background: "linear-gradient(135deg, #0D0D12 0%, #17140D 52%, #0A1412 100%)" }}
+          className="backend-cine-bg rounded-3xl p-7 sm:p-10 text-white shadow-[0_28px_80px_rgba(46,16,101,0.38)]"
         >
           {/* Moving grid & scanline behind content */}
           <div className="backend-cine-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
           <div className="backend-scanline" aria-hidden="true" />
-          <div className="aurora-orb-a pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#E5C158]/22 blur-[95px]" aria-hidden="true" />
-          <div className="aurora-orb-b pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#D4AF37]/18 blur-[100px]" aria-hidden="true" />
+          <div className="aurora-orb-a pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#C084FC]/45 blur-[85px]" aria-hidden="true" />
+          <div className="aurora-orb-b pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#7C3AED]/45 blur-[90px]" aria-hidden="true" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-amber-200 mb-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-purple-100 mb-3">
                 Live Backend & Value Engine
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold leading-tight mb-3">
                 Competitors sell 1 agent for $1,500/mo. RevPilot gives you 1–20 real agents.
               </h3>
-              <p className="text-sm text-slate-300 mb-6">
+              <p className="text-sm text-purple-100/90 mb-6">
                 Lower cost per agent, real multi-tenant FastAPI + Neon Postgres + Redis backend, and your own Gmail OAuth sending built right in.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/signup"
-                  className="btn-sheen inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#09090B] hover:bg-amber-200 transition shadow-md"
+                  className="btn-sheen inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#1E0A5E] hover:bg-purple-50 transition shadow-md"
                 >
                   <span>Continue with Google</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -212,18 +211,18 @@ export function CinematicStory() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-5">
-                <div className="text-[11px] uppercase tracking-wider text-zinc-200">Typical Agency</div>
+                <div className="text-[11px] uppercase tracking-wider text-purple-200">Typical Agency</div>
                 <div className="text-3xl font-bold mt-2 line-through opacity-75">$1,500</div>
-                <div className="text-xs text-zinc-200 mt-1">per single AI bot / month</div>
-                <ul className="mt-4 space-y-1.5 text-xs text-zinc-200">
+                <div className="text-xs text-purple-200 mt-1">per single AI bot / month</div>
+                <ul className="mt-4 space-y-1.5 text-xs text-purple-100/80">
                   <li>× Shared email limits</li>
                   <li>× No full workforce sync</li>
                   <li>× Extra setup retainers</li>
                 </ul>
               </div>
               <div className="cine-laser-gold">
-              <div className="h-full rounded-[24px] bg-white text-[#09090B] p-5 shadow-xl">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700">RevPilot Autonomous</div>
+              <div className="h-full rounded-[24px] bg-white text-[#1E0A5E] p-5 shadow-xl">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">RevPilot Autonomous</div>
                 <div className="text-3xl font-bold mt-2">$239.96</div>
                 <div className="text-xs text-[#6B7280] mt-1">per agent / mo ($4,799.20 ÷ 20, first 2 mo 20% off)</div>
                 <ul className="mt-4 space-y-1.5 text-xs text-[#374151] font-medium">
@@ -238,32 +237,32 @@ export function CinematicStory() {
         </motion.div>
 
         {/* Built-In Security, Refund & Company Transparency Strip */}
-        <div className="rounded-2xl bg-white/[0.04] border border-white/12 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs backdrop-blur-xl">
+        <div className="rounded-2xl bg-white border border-cyan-200/80 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs shadow-sm">
           <div className="space-y-1">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Architecture &amp; Security</div>
-            <p className="font-bold text-white">Multi-Tenant Isolation + OAuth</p>
-            <p className="text-slate-300 leading-relaxed">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#0284C7]">Architecture &amp; Security</div>
+            <p className="font-bold text-[#061426]">Multi-Tenant Isolation + OAuth</p>
+            <p className="text-[#475569] leading-relaxed">
               FastAPI + Neon Postgres (org-scoped queries) + Redis rate limits, HTTPS/TLS, HTTP-only cookies, and Gmail OAuth Limited Use (zero password storage).
             </p>
           </div>
           <div className="space-y-1">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Refund &amp; Billing Policy</div>
-            <p className="font-bold text-white">7-Day Refund · USD Only</p>
-            <p className="text-slate-300 leading-relaxed">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Refund &amp; Billing Policy</div>
+            <p className="font-bold text-[#061426]">7-Day Refund · USD Only</p>
+            <p className="text-[#475569] leading-relaxed">
               PayPal USD checkout, cancel anytime, no hidden API markups. Read full{" "}
-              <Link href="/terms" className="underline text-amber-200 hover:text-white">Terms</Link>{" "}
+              <Link href="/terms" className="underline text-[#0284C7] hover:text-[#061426]">Terms</Link>{" "}
               and{" "}
-              <Link href="/privacy" className="underline text-amber-200 hover:text-white">Privacy Policy</Link>.
+              <Link href="/privacy" className="underline text-[#0284C7] hover:text-[#061426]">Privacy Policy</Link>.
             </p>
           </div>
           <div className="space-y-1">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Founder &amp; Support</div>
-            <p className="font-bold text-white">Aavesh Khan · Independent Project</p>
-            <p className="text-slate-300 leading-relaxed">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#6D28D9]">Founder &amp; Support</div>
+            <p className="font-bold text-[#061426]">Aavesh Khan · Independent Project</p>
+            <p className="text-[#475569] leading-relaxed">
               Jodhpur, Rajasthan, India · Support:{" "}
-              <a href="mailto:supportrevpilot@gmail.com" className="underline text-amber-200 hover:text-white">supportrevpilot@gmail.com</a>{" "}
+              <a href="mailto:supportrevpilot@gmail.com" className="underline text-[#0284C7]">supportrevpilot@gmail.com</a>{" "}
               (24–48h IST) · Official X:{" "}
-              <a href="https://x.com/RevPilot20" target="_blank" rel="noopener noreferrer" className="underline text-amber-200 hover:text-white">@RevPilot20</a>.
+              <a href="https://x.com/RevPilot20" target="_blank" rel="noopener noreferrer" className="underline text-[#0284C7]">@RevPilot20</a>.
             </p>
           </div>
         </div>
@@ -281,7 +280,7 @@ export function CinematicStory() {
                 transition={{ duration: 0.24, delay: idx * 0.025 }}
                 className="cine-card-agent flex items-start gap-3 rounded-2xl p-4 shadow-sm"
               >
-                <span className="agent-orb-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-white/15 text-amber-300">
+                <span className="agent-orb-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/30 text-cyan-300">
                   <Icon className="w-4 h-4" />
                 </span>
                 <div>
@@ -295,20 +294,20 @@ export function CinematicStory() {
 
         {/* Crisp Quick FAQ (fills missing buyer confidence piece) */}
         <div className="max-w-3xl mx-auto">
-          <h3 className="text-center text-2xl font-bold text-white mb-6">
+          <h3 className="text-center text-2xl font-bold text-[#1E0A5E] mb-6">
             Quick Answers
           </h3>
           <div className="space-y-2.5">
             {FAQS.map((item) => (
               <details
                 key={item.q}
-                className="group rounded-2xl bg-white/[0.04] border border-white/12 px-5 py-4 backdrop-blur-lg"
+                className="group rounded-2xl bg-white border border-purple-100 px-5 py-4 shadow-sm"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[#1E0A5E]">
                   <span>{item.q}</span>
-                  <ChevronDown className="w-4 h-4 text-amber-300 transition-transform group-open:rotate-180 shrink-0" />
+                  <ChevronDown className="w-4 h-4 text-[#6D28D9] transition-transform group-open:rotate-180 shrink-0" />
                 </summary>
-                <p className="mt-2.5 text-xs text-slate-300 leading-relaxed">{item.a}</p>
+                <p className="mt-2.5 text-xs text-[#6B7280] leading-relaxed">{item.a}</p>
               </details>
             ))}
           </div>

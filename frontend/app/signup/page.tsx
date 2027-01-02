@@ -88,9 +88,9 @@ function SignupForm() {
 
   return (
     <div className="auth-card-enter cine-laser-violet w-full max-w-md !rounded-[26px]">
-      <div className="relative overflow-hidden rounded-[24px] bg-[#0E0E11]/95 border border-[#D4AF37]/25 p-8 text-white shadow-2xl">
+      <div className="relative overflow-hidden rounded-[24px] bg-[#120726]/95 border border-purple-400/30 p-8 text-white shadow-2xl">
       <span className="agent-signal-rail" aria-hidden="true" />
-      <div className="inline-block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-2">
+      <div className="inline-block text-xs font-semibold uppercase tracking-wider text-purple-200 mb-2">
         Selected Plan: {planDisplayLabel}
       </div>
       <h1 className="text-3xl font-bold mb-2">Create your workspace</h1>
@@ -176,7 +176,7 @@ function SignupForm() {
         <button
           type="submit"
           disabled={loading}
-          className="btn-sheen w-full py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] text-[#09090B] font-bold hover:brightness-105 transition disabled:opacity-75 shadow-lg inline-flex items-center justify-center gap-2"
+          className="btn-sheen w-full py-3 rounded-xl bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white font-bold hover:brightness-105 transition disabled:opacity-75 shadow-lg inline-flex items-center justify-center gap-2"
         >
           {loading ? (
             <>
@@ -199,11 +199,11 @@ function SignupForm() {
         )}
         <p className="text-[11px] text-zinc-300 text-center leading-relaxed pt-1">
           By creating an account, you agree to our{" "}
-          <Link href="/terms" className="text-amber-300 hover:underline">
+          <Link href="/terms" className="text-purple-200 hover:underline">
             Terms of Service
           </Link>{" "}
           and{" "}
-          <Link href="/privacy" className="text-amber-300 hover:underline">
+          <Link href="/privacy" className="text-purple-200 hover:underline">
             Privacy Policy
           </Link>
           .

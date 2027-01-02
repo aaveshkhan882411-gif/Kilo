@@ -32,7 +32,7 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
   }
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6] text-[#111827]">
+    <main className="min-h-screen bg-[#FAF5FF] text-[#111827]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -47,7 +47,7 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
             {data.headline}
           </h1>
-          <p className="text-sm sm:text-lg text-zinc-200 max-w-2xl mx-auto mt-4 leading-relaxed">
+          <p className="text-sm sm:text-lg text-purple-100 max-w-2xl mx-auto mt-4 leading-relaxed">
             {data.subheadline}
           </p>
           <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -114,7 +114,7 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
                 key={agent.name}
                 className="rounded-2xl bg-white border border-zinc-300 p-5 shadow-sm"
               >
-                <div className="text-sm font-bold text-[#9A7418]">{agent.name}</div>
+                <div className="text-sm font-bold text-[#6D28D9]">{agent.name}</div>
                 <p className="text-xs text-[#4B5563] mt-1.5 leading-relaxed">{agent.role}</p>
               </div>
             ))}
@@ -142,7 +142,7 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
             <h2 className="text-2xl sm:text-3xl font-extrabold">
               Ready to deploy your AI team in 1 prompt?
             </h2>
-            <p className="text-sm text-zinc-200 max-w-xl mx-auto">
+            <p className="text-sm text-purple-100 max-w-xl mx-auto">
               Start with {data.recommendedPlan} at {data.recommendedPrice}, scan your website for free, and keep 100% control over your Gmail OAuth &amp; leads.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
@@ -163,7 +163,7 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
         </div>
       </section>
 
-      <footer className="bg-[#050507] text-zinc-300 px-5 pt-8 pb-24 border-t border-white/10">
+      <footer className="bg-[#07040F] text-purple-200/85 px-5 pt-8 pb-24 border-t border-white/10">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <Link href="/" className="shrink-0">
             <GrowthLogo size={24} />

@@ -411,7 +411,7 @@ export function SalesThreadGlobe({
             ? `Simulated Demo: Sales Threads (${liveSalesThreads} Demo)`
             : `Red Threads: Your Live Sales & Leads (${liveSalesThreads})`}
         </span>
-        <span className="inline-flex items-center gap-1.5 font-semibold text-zinc-1000">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-[#5B21B6]">
           <span className="h-0.5 w-5 rounded-full bg-purple-400" />
           {mode === "showcase" ? `Simulated Neural Wiring (${liveNeuralThreads} Demo)` : `Neural Wiring (${liveNeuralThreads})`}
         </span>

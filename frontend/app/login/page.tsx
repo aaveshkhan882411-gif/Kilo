@@ -57,7 +57,7 @@ function LoginForm() {
 
   return (
     <div className="auth-card-enter cine-laser-violet w-full max-w-md !rounded-[26px]">
-      <div className="relative overflow-hidden rounded-[24px] bg-[#0E0E11]/95 border border-[#D4AF37]/25 p-8 text-white shadow-2xl">
+      <div className="relative overflow-hidden rounded-[24px] bg-[#120726]/95 border border-purple-400/30 p-8 text-white shadow-2xl">
       <span className="agent-signal-rail" aria-hidden="true" />
       <h1 className="text-3xl font-bold mb-2">Welcome back</h1>
       <p className="text-zinc-300 text-sm mb-6">
@@ -101,7 +101,7 @@ function LoginForm() {
             <label className="block text-sm text-zinc-100">Password</label>
             <a
               href="mailto:supportrevpilot@gmail.com?subject=Password%20Reset%20Request"
-              className="text-[11px] text-amber-300 hover:text-amber-200 hover:underline"
+              className="text-[11px] text-purple-200 hover:text-white hover:underline"
             >
               Forgot password?
             </a>
@@ -122,7 +122,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="btn-sheen w-full py-3 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] text-[#09090B] font-bold hover:brightness-105 transition disabled:opacity-75 shadow-lg inline-flex items-center justify-center gap-2"
+          className="btn-sheen w-full py-3 rounded-xl bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white font-bold hover:brightness-105 transition disabled:opacity-75 shadow-lg inline-flex items-center justify-center gap-2"
         >
           {loading ? (
             <>

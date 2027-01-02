@@ -1,6 +1,6 @@
 "use client"
 
-import { FormEvent, useEffect, useState } from "react"
+import { FormEvent, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Globe, Mail, MessageCircle, Phone, Sparkles } from "lucide-react"
 import { Navigation } from "@/components/navigation"
@@ -22,11 +22,64 @@ export default function AnalyzePage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
+  const autoRanRef = useRef(false)
+
+  async function runScan(rawTarget: string, currentUser: UserProfile | null) {
+    const cleaned = rawTarget.trim()
+    if (!cleaned) return
+    const targetUrl = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`
+    try {
+      const parsed = new URL(targetUrl)
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        setError("Please enter a valid http:// or https:// website URL.")
+        return
+      }
+    } catch {
+      setError("Please enter a valid website URL (e.g. https://example.com).")
+      return
+    }
+    setUrl(targetUrl)
+    setError(null)
+    setResult(null)
+    setLoading(true)
+    try {
+      const data = currentUser
+        ? await dashboardApi.analyzeWebsite(targetUrl)
+        : await dashboardApi.analyzeWebsitePublic(targetUrl)
+      setResult(data)
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        try {
+          const teaser = await dashboardApi.analyzeWebsitePublic(targetUrl)
+          setResult(teaser)
+          return
+        } catch (fallbackErr) {
+          setError(
+            fallbackErr instanceof ApiError
+              ? fallbackErr.message
+              : "Website analysis failed"
+          )
+          return
+        }
+      }
+      setError(
+        err instanceof ApiError ? err.message : "Website analysis failed"
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
 
   useEffect(() => {
     let active = true
     const cached = getCachedUser()
     if (cached) setUser(cached)
+    const params = new URLSearchParams(window.location.search)
+    const qUrl = params.get("url")
+    if (qUrl && !autoRanRef.current) {
+      autoRanRef.current = true
+      void runScan(qUrl, cached)
+    }
     const onAuthChange = (event: Event) => {
       if (!active) return
       setUser((event as CustomEvent<UserProfile | null>).detail ?? null)
@@ -51,37 +104,7 @@ export default function AnalyzePage() {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    setError(null)
-    setResult(null)
-    setLoading(true)
-    try {
-      const targetUrl = url.trim()
-      const data = user
-        ? await dashboardApi.analyzeWebsite(targetUrl)
-        : await dashboardApi.analyzeWebsitePublic(targetUrl)
-      setResult(data)
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 401) {
-        // Fallback smoothly to free public teaser if session expired mid-page
-        try {
-          const teaser = await dashboardApi.analyzeWebsitePublic(url.trim())
-          setResult(teaser)
-          return
-        } catch (fallbackErr) {
-          setError(
-            fallbackErr instanceof ApiError
-              ? fallbackErr.message
-              : "Website analysis failed"
-          )
-          return
-        }
-      }
-      setError(
-        err instanceof ApiError ? err.message : "Website analysis failed"
-      )
-    } finally {
-      setLoading(false)
-    }
+    await runScan(url, user)
   }
 
   return (
@@ -106,7 +129,7 @@ export default function AnalyzePage() {
             </Link>
           </div>
         ) : (
-          <div className="mb-6 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs sm:text-sm text-cyan-100 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-6 rounded-xl border border-purple-400/25 bg-purple-500/[0.08] px-4 py-3 text-xs sm:text-sm text-purple-100 flex flex-wrap items-center justify-between gap-3">
             <span>
               <strong>No login needed!</strong> Paste any website below for a free live preview scan (5/hr). Sign in free anytime for the full unlimited AI audit.
             </span>
@@ -126,12 +149,12 @@ export default function AnalyzePage() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://example.com"
-            className="flex-1 rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-amber-300"
+            className="flex-1 rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-purple-400"
           />
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#9A7418] to-[#D4AF37] text-white font-semibold hover:opacity-90 transition disabled:opacity-50"
+            className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white font-semibold hover:brightness-110 transition disabled:opacity-50"
           >
             {loading ? "Analyzing..." : "Analyze Website"}
           </button>
@@ -168,7 +191,7 @@ export default function AnalyzePage() {
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   {result.platform && (
-                    <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-1000/20 border border-amber-300/30 text-cyan-100 font-medium">
+                    <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-purple-500/25 border border-purple-300/40 text-purple-100 font-medium">
                       Platform: {result.platform}
                     </span>
                   )}

@@ -235,7 +235,7 @@ export function VoiceCommandAgent({
                   listening
                     ? "bg-red-500 text-white border-red-500"
                     : dark
-                    ? "bg-white/10 text-amber-200 border-white/15 hover:bg-white/20"
+                    ? "bg-white/10 text-purple-200 border-white/15 hover:bg-white/20"
                     : "bg-slate-100 text-[#0F172A] border-slate-200 hover:bg-slate-200"
                 }`}
               >
@@ -255,7 +255,7 @@ export function VoiceCommandAgent({
                 title={speaking ? "Speaking (Studio Neural Voice)" : speakReplies ? "Studio Voice On" : "Studio Voice Off"}
                 className={`p-2 rounded-xl border shrink-0 transition ${
                   dark
-                    ? "border-white/15 bg-white/10 text-slate-200 hover:text-amber-200"
+                    ? "border-white/15 bg-white/10 text-slate-200 hover:text-purple-200"
                     : "border-slate-200 bg-slate-100 text-slate-600 hover:text-sky-700"
                 }`}
               >
@@ -268,7 +268,7 @@ export function VoiceCommandAgent({
               aria-label="Send"
               className={`px-4 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-60 shrink-0 ${
                 dark
-                  ? "bg-amber-300 text-[#09090B] hover:bg-amber-200"
+                  ? "bg-gradient-to-r from-[#7C3AED] to-[#C026D3] text-white hover:brightness-110"
                   : "bg-[#0F172A] text-white hover:bg-[#1E293B]"
               }`}
             >
@@ -340,7 +340,7 @@ export function VoiceCommandAgent({
             <Link
               href={lastReply.actionUrl}
               className={`inline-block mt-1.5 text-xs font-bold hover:underline ${
-                dark ? "text-amber-300" : "text-[#0284C7]"
+                dark ? "text-purple-300" : "text-[#0284C7]"
               }`}
             >
               {lastReply.actionLabel} →

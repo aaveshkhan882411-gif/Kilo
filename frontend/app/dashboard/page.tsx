@@ -465,7 +465,7 @@ export default function DashboardPage() {
               <button
                 type="submit"
                 disabled={runningAi}
-                className="btn-sheen w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] text-[#09090B] text-sm font-bold hover:brightness-105 transition disabled:opacity-65 inline-flex items-center justify-center gap-2 shadow-md"
+                className="btn-sheen w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white text-sm font-bold hover:brightness-105 transition disabled:opacity-65 inline-flex items-center justify-center gap-2 shadow-md"
               >
                 {runningAi ? (
                   <>

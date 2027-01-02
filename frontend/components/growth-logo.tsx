@@ -22,7 +22,7 @@ export function GrowthLogo({
         width={size}
         height={size}
         decoding="async"
-        className="shrink-0 rounded-[24%] object-cover ring-1 ring-amber-300/35 shadow-[0_0_16px_rgba(212,175,55,0.28)]"
+        className="shrink-0 rounded-[24%] object-cover ring-1 ring-purple-300/45 shadow-[0_0_18px_rgba(168,85,247,0.45)]"
         style={{ width: size, height: size }}
       />
       {showText && (
@@ -35,8 +35,8 @@ export function GrowthLogo({
           <span
             className={
               darkText
-                ? "text-[#9A7418]"
-                : "bg-gradient-to-r from-[#F3DF9B] via-[#D4AF37] to-[#FFFFFF] bg-clip-text text-transparent"
+                ? "text-[#6D28D9]"
+                : "bg-gradient-to-r from-[#C084FC] via-[#E9D5FF] to-[#FDE047] bg-clip-text text-transparent"
             }
           >
             Pilot
